@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase — Your Favorite Online Store</title>
+    <meta name="description" content="Shop the best products online at ShopEase. Fashion, Electronics, Accessories & more with free shipping on orders over $50.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+    <link rel="stylesheet" href="styles.css?v=8">
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress-container"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone"></i> +1 (800) 123-4567</span>
+                <span><i class="fas fa-envelope"></i> support@shopease.com</span>
+            </div>
+            <div class="top-bar-right">
+                <span>🚚 Free Shipping Over $50</span>
+                <span>🔄 30-Day Returns</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- AR / AI Try-On Overlay (Hidden initially) -->
+    <div class="ar-overlay" id="arOverlay" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.9); z-index:99999; flex-direction:column; align-items:center; justify-content:center;">
+        <button id="arCloseBtn" style="position:absolute; top:20px; right:20px; background:none; border:none; color:#fff; font-size:2rem; cursor:pointer;"><i class="fas fa-times"></i></button>
+        <div style="color:#fff; text-align:center; max-width:80%;">
+            <h2 style="margin-bottom:20px;"><i class="fas fa-vr-cardboard"></i> Smart AI Virtual Try-On</h2>
+            <div style="width:300px; height:400px; border:2px dashed #444; border-radius:12px; margin:0 auto 20px auto; position:relative; overflow:hidden; background:#111;">
+                <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; color:#888;">
+                    <i class="fas fa-camera" style="font-size:3rem; margin-bottom:10px;"></i>
+                    <p>Requesting Camera Access...</p>
+                </div>
+                <!-- Simulating a scanning line -->
+                <div style="position:absolute; top:0; left:0; width:100%; height:4px; background:var(--primary); box-shadow:0 0 15px var(--primary); animation: scan 2s infinite linear;"></div>
+            </div>
+            <p>Scanning your environment to overlay the 3D product model in real-time.</p>
+        </div>
+    </div>
+    <style>@keyframes scan { 0% {top:0;} 50% {top:100%;} 100% {top:0;} }</style>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-inner">
+            <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fas fa-bars"></i></button>
+            <a href="#" class="logo">Shop<span>Ease</span></a>
+            <div class="search-bar" id="searchBar">
+                <select class="search-category" id="searchCategory">
+                    <option value="all">All Categories</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="accessories">Accessories</option>
+                    <option value="home">Home & Living</option>
+                </select>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search for products, brands and more...">
+                <button class="search-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+            <div class="header-actions">
+                <!-- Region/Currency -->
+                <div class="region-selector" id="regionSelector" style="position:relative; margin-right: 15px; cursor: pointer; display: flex; align-items: center; gap: 5px; font-weight: 500; font-size: 0.9rem;">
+                    <i class="fas fa-globe"></i> <span id="currentRegionText">US (USD)</span> <i class="fas fa-chevron-down" style="font-size:0.7rem"></i>
+                    <!-- Dropdown Menu -->
+                    <div id="regionDropdown" style="display:none; position:absolute; top:35px; right:-10px; background:var(--bg-card); border:1px solid var(--border); border-radius:8px; box-shadow:0 10px 25px rgba(0,0,0,0.1); width:150px; z-index:1000; overflow:hidden; flex-direction:column;">
+                        <div class="region-opt" data-c="USD" data-s="$" data-r="1.0" style="padding:10px 15px; font-size:0.85rem; border-bottom:1px solid var(--border); transition:background 0.2s">🇺🇸 US (USD)</div>
+                        <div class="region-opt" data-c="EUR" data-s="€" data-r="0.92" style="padding:10px 15px; font-size:0.85rem; border-bottom:1px solid var(--border); transition:background 0.2s">🇪🇺 EU (EUR)</div>
+                        <div class="region-opt" data-c="GBP" data-s="£" data-r="0.79" style="padding:10px 15px; font-size:0.85rem; border-bottom:1px solid var(--border); transition:background 0.2s">🇬🇧 UK (GBP)</div>
+                        <div class="region-opt" data-c="PKR" data-s="Rs " data-r="278.50" style="padding:10px 15px; font-size:0.85rem; transition:background 0.2s">🇵🇰 PK (PKR)</div>
+                    </div>
+                </div>
+                <button class="header-action theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                    <span class="action-label" id="themeLabel">Dark</span>
+                </button>
+                <a href="#" class="header-action" id="accountBtn"><i class="fas fa-user-circle"></i><span class="action-label">Account</span></a>
+                <a href="#" class="header-action" id="wishlistBtn"><i class="fas fa-heart"></i><span class="action-label">Wishlist</span><span class="count-badge" id="wishlistCount">0</span></a>
+                <a href="#" class="header-action" id="cartBtn"><i class="fas fa-shopping-cart"></i><span class="action-label">Cart</span><span class="count-badge" id="cartCount">0</span></a>
+            </div>
+        </div>
+        <!-- Nav -->
+        <nav class="main-nav" id="mainNav">
+            <div class="container nav-inner">
+                <a href="#home" class="nav-link active"><i class="fas fa-home"></i> Home</a>
+                <a href="#categories" class="nav-link">Categories</a>
+                <a href="#deals" class="nav-link"><i class="fas fa-bolt"></i> Today's Deals</a>
+                <a href="#products" class="nav-link">All Products</a>
+                <a href="#trending" class="nav-link">Trending</a>
+                <a href="#reviews" class="nav-link">Customer Reviews</a>
+                <a href="javascript:void(0)" class="nav-link nav-highlight" onclick="openGiftCards(); return false;">🎁 Gift Cards</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <span class="drawer-greeting"><i class="fas fa-user-circle"></i> Hello, Sign In</span>
+            <button class="drawer-close" id="drawerClose"><i class="fas fa-times"></i></button>
+        </div>
+        <nav class="drawer-nav">
+            <a href="javascript:void(0)" onclick="openGiftCards(); if(typeof closeDrawer === 'function') closeDrawer(); return false;" style="color:var(--primary); font-weight:800; background:var(--primary-light); border-radius:8px;"><i class="fas fa-gift"></i> 🎁 Buy Gift Cards</a>
+            <a href="#home"><i class="fas fa-home"></i> Home</a>
+            <a href="#categories"><i class="fas fa-th-large"></i> Categories</a>
+            <a href="#deals"><i class="fas fa-bolt"></i> Today's Deals</a>
+            <a href="#products"><i class="fas fa-store"></i> All Products</a>
+            <a href="#trending"><i class="fas fa-fire"></i> Trending</a>
+            <a href="#reviews"><i class="fas fa-star"></i> Reviews</a>
+        </nav>
+        <div class="drawer-footer">
+            <a href="#"><i class="fas fa-cog"></i> Settings</a>
+            <a href="#"><i class="fas fa-question-circle"></i> Help & FAQ</a>
+        </div>
+    </div>
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <main id="layoutMain" style="display:flex; flex-direction:column;">
+    <!-- Hero Banner -->
+    <section id="home" class="hero-banner" style="order:1">
+        <div class="hero-slides" id="heroSlides">
+            <div class="hero-slide active" style="background:var(--hero-bg-1);">
+                <div class="container hero-slide-inner">
+                    <div class="hero-text">
+                        <span class="hero-tag">Spring Sale 2026</span>
+                        <h1>Up to <span class="highlight">50% OFF</span><br>on Fashion & Lifestyle</h1>
+                        <p>Discover the latest trends at unbeatable prices. Limited time offer!</p>
+                        <div class="hero-btns">
+                            <a href="#products" class="btn btn-primary">Shop Now <i class="fas fa-arrow-right"></i></a>
+                            <a href="#deals" class="btn btn-outline">View Deals</a>
+                        </div>
+                    </div>
+                    <div class="hero-image">🛍️</div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background:var(--hero-bg-2);">
+                <div class="container hero-slide-inner">
+                    <div class="hero-text">
+                        <span class="hero-tag">New Arrivals</span>
+                        <h1>Latest <span class="highlight">Electronics</span><br>& Gadgets</h1>
+                        <p>Explore cutting-edge technology from top brands worldwide.</p>
+                        <div class="hero-btns">
+                            <a href="#products" class="btn btn-primary">Explore <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="hero-image">📱</div>
+                </div>
+            </div>
+            <div class="hero-slide" style="background:var(--hero-bg-3);">
+                <div class="container hero-slide-inner">
+                    <div class="hero-text">
+                        <span class="hero-tag">Premium Collection</span>
+                        <h1>Luxury <span class="highlight">Accessories</span><br>for Everyone</h1>
+                        <p>Elevate your style with our premium accessories collection.</p>
+                        <div class="hero-btns">
+                            <a href="#products" class="btn btn-primary">Browse Collection <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="hero-image">💎</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-dots" id="heroDots"></div>
+        <button class="hero-arrow hero-prev" id="heroPrev"><i class="fas fa-chevron-left"></i></button>
+        <button class="hero-arrow hero-next" id="heroNext"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <!-- Features Strip -->
+    <section class="features-strip">
+        <div class="container features-grid">
+            <div class="feature"><i class="fas fa-truck"></i><div><strong>Free Shipping</strong><span>On orders over $50</span></div></div>
+            <div class="feature"><i class="fas fa-undo-alt"></i><div><strong>Easy Returns</strong><span>30 day return policy</span></div></div>
+            <div class="feature"><i class="fas fa-lock"></i><div><strong>Secure Payment</strong><span>100% secure checkout</span></div></div>
+            <div class="feature"><i class="fas fa-headset"></i><div><strong>24/7 Support</strong><span>Dedicated support</span></div></div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>Shop by Category</h2>
+                <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div class="categories-row" id="categoriesRow"></div>
+        </div>
+    </section>
+
+    <!-- Deals -->
+    <section id="deals" class="section section-gray">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <h2><i class="fas fa-bolt" style="color:#FF6B35;"></i> Today's Deals</h2>
+                    <p class="section-sub">Ends in <span class="timer" id="dealTimer">00:00:00</span></p>
+                </div>
+                <a href="#" class="see-all">View All Deals <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div style="position:relative">
+                <button class="scroll-arrow scroll-left" onclick="slideRow('dealsRow', -1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="products-scroll" id="dealsRow"></div>
+                <button class="scroll-arrow scroll-right" onclick="slideRow('dealsRow', 1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="products" class="section">
+        <div class="container">
+            <div class="section-head">
+                <h2>All Products</h2>
+            </div>
+            <div class="filters-bar">
+                <div class="filter-chips" id="filterChips">
+                    <button class="chip active" data-cat="all">All</button>
+                    <button class="chip" data-cat="electronics">Electronics</button>
+                    <button class="chip" data-cat="fashion">Fashion</button>
+                    <button class="chip" data-cat="accessories">Accessories</button>
+                    <button class="chip" data-cat="home">Home & Living</button>
+                </div>
+                <div class="filter-right">
+                    <select id="sortBy" class="sort-dropdown">
+                        <option value="featured">Sort: Featured</option>
+                        <option value="low">Price: Low to High</option>
+                        <option value="high">Price: High to Low</option>
+                        <option value="rating">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+            <div class="load-more"><button class="btn btn-outline" id="loadMore">Load More Products</button></div>
+        </div>
+    </section>
+
+    <!-- Official Enterprise Partners -->
+    <section id="vendors" class="section section-gray">
+        <div class="container">
+            <div class="section-head">
+                <h2>🤝 Official Global Partners</h2>
+                <a href="#" class="see-all">View Vendor Network <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:20px;">
+                <!-- Vendor 1 -->
+                <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:25px; text-align:center; transition:transform 0.3s; box-shadow:0 4px 6px rgba(0,0,0,0.05);" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:3rem; margin-bottom:15px; color:var(--primary)"><i class="fab fa-apple"></i></div>
+                    <h3 style="margin-bottom:10px;">TitanTech Verified</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:15px;">Elite electronics and smart accessories worldwide.</p>
+                    <button class="btn btn-outline" style="width:100%; border-color:var(--border);" onclick="toast('Redirecting to TitanTech B2B Portal...', 'info')">Shop Vendor</button>
+                </div>
+                <!-- Vendor 2 -->
+                <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:25px; text-align:center; transition:transform 0.3s; box-shadow:0 4px 6px rgba(0,0,0,0.05);" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:3rem; margin-bottom:15px; color:var(--purple)"><i class="fas fa-gem"></i></div>
+                    <h3 style="margin-bottom:10px;">LuxeLife Imports</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:15px;">Premium authenticated luxury goods and jewelry.</p>
+                    <button class="btn btn-outline" style="width:100%; border-color:var(--border);" onclick="toast('Redirecting to LuxeLife Imports...', 'info')">Shop Vendor</button>
+                </div>
+                <!-- Vendor 3 -->
+                <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:25px; text-align:center; transition:transform 0.3s; box-shadow:0 4px 6px rgba(0,0,0,0.05);" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:3rem; margin-bottom:15px; color:var(--green)"><i class="fas fa-leaf"></i></div>
+                    <h3 style="margin-bottom:10px;">EcoHome Living</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:15px;">Sustainable interior decor and modern furniture.</p>
+                    <button class="btn btn-outline" style="width:100%; border-color:var(--border);" onclick="toast('Redirecting to EcoHome Catalog...', 'info')">Shop Vendor</button>
+                </div>
+                <!-- Vendor 4 -->
+                <div style="background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:25px; text-align:center; transition:transform 0.3s; box-shadow:0 4px 6px rgba(0,0,0,0.05);" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                    <div style="font-size:3rem; margin-bottom:15px; color:var(--red)"><i class="fas fa-fire"></i></div>
+                    <h3 style="margin-bottom:10px;">Urban Activewear</h3>
+                    <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:15px;">High performance athletics fashion.</p>
+                    <button class="btn btn-outline" style="width:100%; border-color:var(--border);" onclick="toast('Redirecting to Urban Activewear...', 'info')">Shop Vendor</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trending -->
+    <section id="trending" class="section section-gray">
+        <div class="container">
+            <div class="section-head">
+                <h2>🔥 Trending Now</h2>
+                <a href="#" class="see-all">See All <i class="fas fa-chevron-right"></i></a>
+            </div>
+            <div style="position:relative">
+                <button class="scroll-arrow scroll-left" onclick="slideRow('trendingRow', -1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="products-scroll" id="trendingRow"></div>
+                <button class="scroll-arrow scroll-right" onclick="slideRow('trendingRow', 1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recently Viewed -->
+    <section id="recently-viewed" class="section" style="display:none">
+        <div class="container">
+            <div class="section-head"><h2>🕐 Recently Viewed</h2></div>
+            <div style="position:relative">
+                <button class="scroll-arrow scroll-left" onclick="slideRow('recentlyViewedRow', -1)"><i class="fas fa-chevron-left"></i></button>
+                <div class="products-scroll" id="recentlyViewedRow"></div>
+                <button class="scroll-arrow scroll-right" onclick="slideRow('recentlyViewedRow', 1)"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review Section -->
+    <section id="reviews" class="section section-gray" style="order:7">
+        <div class="container">
+            <div class="section-head"><h2>What Our Customers Say</h2></div>
+            <div class="reviews-grid" id="reviewsGrid"></div>
+        </div>
+    </section>
+    </main>
+
+    <!-- Newsletter -->
+    <section class="newsletter-section">
+        <div class="container newsletter-inner">
+            <div>
+                <h2>Subscribe & Save 15%</h2>
+                <p>Get the latest deals, new arrivals, and exclusive offers straight to your inbox.</p>
+            </div>
+            <form class="newsletter-form" id="newsletterForm">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3 class="footer-logo">Shop<span>Ease</span></h3>
+                <p>Your one-stop shop for everything you need. Quality products, great prices, and amazing customer service.</p>
+                <div class="socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li><li><a href="#">FAQs</a></li><li><a href="#">Blog</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>Customer Service</h4>
+                <ul><li><a href="#">My Account</a></li><li><a href="#">Order Tracking</a></li><li><a href="#">Returns</a></li><li><a href="#">Shipping Info</a></li></ul>
+            </div>
+            <div class="footer-col">
+                <h4>We Accept</h4>
+                <div class="payment-icons">
+                    <i class="fab fa-cc-visa"></i><i class="fab fa-cc-mastercard"></i><i class="fab fa-cc-amex"></i><i class="fab fa-cc-paypal"></i><i class="fab fa-cc-apple-pay"></i>
+                </div>
+                <h4 style="margin-top:20px;">Contact Us</h4>
+                <div class="footer-contact">
+                    <span><i class="fas fa-map-marker-alt"></i> 123 Commerce St, NY 10001</span>
+                    <span><i class="fas fa-phone"></i> +1 (800) 123-4567</span>
+                    <span><i class="fas fa-clock"></i> Mon-Fri 9AM-6PM EST</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom"><div class="container">&copy; 2026 ShopEase. All rights reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></div></div>
+    </footer>
+
+    <!-- Gift Cards Modal -->
+    <div class="modal-overlay" id="giftCardsModal">
+        <div class="modal-box" style="max-width: 1000px; padding: 0; overflow: hidden; display: flex; flex-direction: column;">
+            <button class="modal-close" onclick="closeGiftCards()"><i class="fas fa-times"></i></button>
+            <div style="background: linear-gradient(to right, var(--primary), #ff9d6c); padding: 40px 20px; text-align: center; color: white;">
+                <h2 style="font-size: 2.5rem; font-weight: 800; margin-bottom: 10px; text-shadow: 0 4px 10px rgba(0,0,0,0.2);"><i class="fas fa-gift"></i> Premium Digital Gift Cards</h2>
+                <p style="opacity: 0.9; font-size: 1.1rem; max-width: 600px; margin: 0 auto;">Experience the ultimate level of luxury. Instant delivery to your inbox.</p>
+            </div>
+            <div style="padding: 30px; overflow-y: auto; max-height: calc(90vh - 160px);">
+                <div id="giftCardsGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px;">
+                    <!-- JS Injected Gift Cards -->
+                    <div style="grid-column: 1/-1; text-align: center; padding: 50px;">
+                        <i class="fas fa-spinner fa-spin fa-3x" style="color: var(--primary); margin-bottom: 20px;"></i>
+                        <p>Loading premium cards...</p>
+                    </div>
+                </div>
+            </div>
+            <div style="padding: 20px; background: var(--gray-50); border-top: 1px solid var(--card-border); display: flex; justify-content: center; gap: 30px; font-size: 0.85rem; color: var(--gray-500);">
+                <span><i class="fas fa-bolt" style="color: var(--yellow);"></i> Instant Delivery</span>
+                <span><i class="fas fa-shield-alt" style="color: var(--green);"></i> 100% Secure Payment</span>
+                <span><i class="fas fa-redo" style="color: var(--blue);"></i> Never Expires</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Quick View Modal -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal-box">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-content">
+                <div class="modal-left">
+                    <div class="modal-img" id="modalImg"></div>
+                    <div class="modal-thumbs" id="modalThumbs"></div>
+                </div>
+                <div class="modal-right">
+                    <span class="modal-badge" id="modalBadge"></span>
+                    <h2 id="modalTitle"></h2>
+                    <div class="modal-rating" id="modalRating"></div>
+                    <div class="modal-price" id="modalPriceArea"></div>
+                    <div class="loyalty-points-tag" style="color:var(--primary); font-size:0.85rem; font-weight:600; margin-bottom: 15px; display:flex; align-items:center; gap:5px;"><i class="fas fa-coins"></i> Earn <span id="modalEarnPoints">0</span> EasePoints</div>
+
+                    <!-- Subscription / Auto-Replenish Module -->
+                    <div class="subscription-box" style="border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom: 20px;">
+                        <label style="display:flex; align-items:center; gap:10px; cursor:pointer; margin-bottom:10px; font-weight:500;">
+                            <input type="radio" name="purchaseType" value="onetime" checked> One-time purchase (<span id="subOneTimePrice"></span>)
+                        </label>
+                        <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-weight:500;">
+                            <input type="radio" name="purchaseType" value="subscribe"> Subscribe & Save 10% (<span id="subSavePrice" style="color:var(--primary)"></span>)
+                        </label>
+                        <div style="font-size:0.8rem; color:var(--text-muted); margin-left: 25px; margin-top: 5px;">Auto-delivers every 30 days. Cancel anytime.</div>
+                    </div>
+                    
+                    <p class="modal-desc" id="modalDesc"></p>
+                    <div class="modal-meta">
+                        <div><span class="meta-label">Availability:</span><span class="meta-val stock-in" id="modalStock">In Stock</span></div>
+                        <div><span class="meta-label">SKU:</span><span class="meta-val" id="modalSku"></span></div>
+                        <div><span class="meta-label">Category:</span><span class="meta-val" id="modalCat"></span></div>
+                        <div><span class="meta-label">Shipping:</span><span class="meta-val">Free delivery</span></div>
+                    </div>
+                    <div class="modal-options" id="modalColors" style="display:none">
+                        <label>Color:</label>
+                        <div class="color-row" id="colorRow"></div>
+                    </div>
+                    <div class="modal-options" id="modalSizes" style="display:none">
+                        <label>Size:</label>
+                        <div class="size-row" id="sizeRow"></div>
+                    </div>
+                    <div class="modal-qty-row">
+                        <label>Quantity:</label>
+                        <div class="qty-box">
+                            <button id="qtyDown"><i class="fas fa-minus"></i></button>
+                            <input type="number" id="qtyVal" value="1" min="1">
+                            <button id="qtyUp"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                    <div class="modal-actions">
+                        <button class="btn btn-primary btn-block" id="modalAddCart"><i class="fas fa-shopping-cart"></i> Add to Cart</button>
+                        <button class="btn btn-outline btn-wish" id="modalWish"><i class="fas fa-heart"></i></button>
+                    </div>
+
+                    <!-- AI Try-On / AR Viewer Button -->
+                    <button class="btn btn-outline" id="modalArTryOn" style="width:100%; margin-top:10px; border-color:var(--purple); color:var(--purple);"><i class="fas fa-camera"></i> Virtual Try-On (AR/AI)</button>
+                    
+                    <div class="modal-trust">
+                        <span><i class="fas fa-shield-alt"></i> Secure payment</span>
+                        <span><i class="fas fa-truck"></i> Free shipping</span>
+                        <span><i class="fas fa-undo"></i> 30 day returns</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-backdrop" id="cartBackdrop"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-head">
+            <h3><i class="fas fa-shopping-cart"></i> Shopping Cart (<span id="cartTotal">0</span>)</h3>
+            <button id="cartCloseBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body" id="cartBody">
+            <div class="cart-empty" id="cartEmpty"><i class="fas fa-shopping-cart"></i><p>Your cart is empty</p><a href="#products" class="btn btn-primary" id="cartShopNow">Start Shopping</a></div>
+            <div class="cart-list" id="cartList"></div>
+        </div>
+        <div class="cart-foot" id="cartFoot" style="display:none">
+            <!-- Free Shipping Progress -->
+            <div id="fsContainer" style="margin-bottom:15px;">
+                <div class="fs-progress-text" id="fsText"></div>
+                <div class="fs-progress-bg">
+                    <div class="fs-progress-fill" id="fsFill"></div>
+                </div>
+            </div>
+            <div class="coupon-row">
+                <input type="text" id="couponInput" placeholder="Coupon code" class="coupon-input">
+                <button class="btn btn-sm btn-outline" id="couponApply">Apply</button>
+            </div>
+            <div class="coupon-msg" id="couponMsg"></div>
+            <div class="cart-summary-row"><span>Subtotal</span><span id="cartSubtotal">$0.00</span></div>
+            <div class="cart-summary-row" id="discountRow" style="display:none"><span>Discount</span><span id="cartDiscount" style="color:#16a34a">-$0.00</span></div>
+            <div class="cart-summary-row"><span>Shipping</span><span id="cartShip">Free</span></div>
+            <div class="cart-summary-row cart-total-row"><span>Total</span><span id="cartGrand">$0.00</span></div>
+            <button class="btn btn-primary btn-block" id="checkoutBtn"><i class="fas fa-lock"></i> Proceed to Checkout</button>
+            <p class="secure-note"><i class="fas fa-shield-alt"></i> 100% Secure Checkout</p>
+        </div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div class="cart-backdrop" id="wishBackdrop"></div>
+    <div class="cart-drawer" id="wishDrawer">
+        <div class="cart-head">
+            <h3><i class="fas fa-heart" style="color:#ef4444"></i> My Wishlist (<span id="wishTotal">0</span>)</h3>
+            <button id="wishCloseBtn"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-body" id="wishBody">
+            <div class="cart-empty" id="wishEmpty"><i class="fas fa-heart"></i><p>Your wishlist is empty</p><a href="#products" class="btn btn-primary" id="wishShopNow">Browse Products</a></div>
+            <div class="cart-list" id="wishList"></div>
+        </div>
+    </div>
+
+    <!-- Account Modal -->
+    <div class="modal-overlay" id="accountModal">
+        <div class="modal-box" style="max-width:440px;">
+            <button class="modal-close" id="accountClose"><i class="fas fa-times"></i></button>
+            <div style="padding:32px;">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Sign In</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+                <div class="auth-panel" id="loginPanel">
+                    <form id="loginForm">
+                        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+                        <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••" required></div>
+                        <div class="form-row"><label class="checkbox-label"><input type="checkbox"> Remember me</label><a href="#" class="forgot-link">Forgot password?</a></div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    </form>
+                    <div class="auth-divider"><span>or continue with</span></div>
+                    <div class="form-group row" style="display:flex; gap:10px;">
+                        <button class="btn btn-outline" style="flex:1" type="button" id="googleAuth"><i class="fab fa-google"></i> Google</button>
+                        <button class="btn btn-outline" style="flex:1" type="button" id="fbAuth"><i class="fab fa-facebook-f"></i> Facebook</button>
+                    </div>
+                </div>
+                <div class="auth-panel" id="registerPanel" style="display:none">
+                    <form id="registerForm">
+                        <div class="form-group"><label>Full Name</label><input type="text" placeholder="John Doe" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" placeholder="your@email.com" required></div>
+                        <div class="form-group"><label>Password</label><input type="password" placeholder="Min 8 characters" required minlength="8"></div>
+                        <div class="form-group"><label>Confirm Password</label><input type="password" placeholder="••••••••" required></div>
+                        <label class="checkbox-label" style="margin-bottom:16px;"><input type="checkbox" required> I agree to the <a href="#">Terms & Conditions</a></label>
+                        <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-box" style="max-width:960px;">
+            <button class="modal-close" id="checkoutClose"><i class="fas fa-times"></i></button>
+            <div class="checkout-container">
+                <div class="checkout-left">
+                    <h2 style="font-size:1.4rem; border-bottom:1px solid var(--card-border); padding-bottom:15px; margin-bottom:25px;"><i class="fas fa-lock" style="color:var(--green)"></i> Secure Checkout Session</h2>
+                    <div class="checkout-steps">
+                        <div class="step active" data-step="1"><span class="step-num">1</span><span class="step-title">Shipping</span></div>
+                        <div class="step" data-step="2"><span class="step-num">2</span><span class="step-title">Payment</span></div>
+                        <div class="step" data-step="3"><span class="step-num">3</span><span class="step-title">Confirm</span></div>
+                    </div>
+                    <div class="checkout-step-panel" id="stepShipping">
+                        <h3 style="display:flex; align-items:center; gap:8px;"><i class="fas fa-shipping-fast" style="color:var(--primary)"></i> Shipping Information</h3>
+                        <form id="shippingForm">
+                            <div class="form-row-2">
+                                <div class="form-group form-group-ico"><label>First Name</label><i class="fas fa-user"></i><input type="text" id="shipFirst" required></div>
+                                <div class="form-group form-group-ico"><label>Last Name</label><i class="far fa-user"></i><input type="text" id="shipLast" required></div>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="form-group form-group-ico"><label>Email Address</label><i class="fas fa-envelope"></i><input type="email" id="shipEmail" required></div>
+                                <div class="form-group form-group-ico"><label>Phone Number</label><i class="fas fa-phone-alt"></i><input type="tel" id="shipPhone" required></div>
+                            </div>
+                            <div class="form-group form-group-ico"><label>Street Address</label><i class="fas fa-map-marker-alt"></i><input type="text" id="shipAddress" required></div>
+                            <div class="form-row-2">
+                                <div class="form-group form-group-ico"><label>City</label><i class="fas fa-city"></i><input type="text" id="shipCity" required></div>
+                                <div class="form-group form-group-ico"><label>ZIP Code</label><i class="fas fa-mail-bulk"></i><input type="text" id="shipZip" required></div>
+                            </div>
+                            <div class="form-group form-group-ico"><label>Country</label><i class="fas fa-globe"></i>
+                                <select id="shipCountry" style="padding-left:40px;">
+                                    <option>United States</option><option>United Kingdom</option><option>Canada</option><option>Australia</option><option>Pakistan</option><option>India</option>
+                                </select>
+                            </div>
+                            <div class="shipping-methods" style="margin-top:25px;">
+                                <h4 style="margin-bottom:15px; font-size:1rem; color:var(--gray-900);">Select Shipping Speed</h4>
+                                <label class="ship-option"><input type="radio" name="shipMethod" value="free" checked><div><strong>Standard Delivery</strong><span>Free · 5-7 business days tracking</span></div><i class="fas fa-box" style="margin-left:auto; font-size:1.5rem; color:var(--gray-400);"></i></label>
+                                <label class="ship-option"><input type="radio" name="shipMethod" value="express"><div><strong>Express Courier</strong><span>$9.99 · 2-3 business days</span></div><i class="fas fa-plane" style="margin-left:auto; font-size:1.5rem; color:var(--gray-400);"></i></label>
+                                <label class="ship-option"><input type="radio" name="shipMethod" value="overnight"><div><strong>Overnight Priority</strong><span>$19.99 · Next business day morning</span></div><i class="fas fa-rocket" style="margin-left:auto; font-size:1.5rem; color:var(--gray-400);"></i></label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block" style="padding:14px; font-size:1.05rem;">Continue to Secure Payment <i class="fas fa-lock"></i></button>
+                        </form>
+                    </div>
+                    <div class="checkout-step-panel" id="stepPayment" style="display:none">
+                        <h3 style="display:flex; align-items:center; gap:8px;"><i class="fas fa-wallet" style="color:var(--primary)"></i> Select Payment Method</h3>
+                        <form id="paymentForm">
+                            <div class="pay-methods">
+                                <label class="pay-option active">
+                                    <input type="radio" name="payMethod" value="card" checked>
+                                    <i class="fas fa-credit-card"></i>
+                                    <span style="font-size:0.9rem;">Credit / Debit</span>
+                                    <div class="pay-option-icons"><i class="fab fa-cc-visa" style="color:#1434CB"></i><i class="fab fa-cc-mastercard" style="color:#EB001B"></i><i class="fab fa-cc-amex" style="color:#2E77BC"></i></div>
+                                </label>
+                                <label class="pay-option">
+                                    <input type="radio" name="payMethod" value="paypal">
+                                    <i class="fab fa-paypal" style="color:#00457C"></i>
+                                    <span style="font-size:0.9rem;">PayPal Checkout</span>
+                                </label>
+                                <label class="pay-option">
+                                    <input type="radio" name="payMethod" value="apple">
+                                    <i class="fab fa-apple" style="color:#000"></i>
+                                    <span style="font-size:0.9rem;">Apple Pay</span>
+                                </label>
+                            </div>
+                            <div class="payment-card-wrap">
+                            <div id="cardFields" style="background:var(--gray-50); padding:20px; border-radius:12px; border:1px solid var(--gray-200); position:relative; overflow:hidden;">
+                                <div style="position:absolute; right:-20px; top:-20px; opacity:0.04; font-size:10rem;"><i class="fas fa-credit-card"></i></div>
+                                <div class="form-group form-group-ico"><label>Card Number</label><i class="far fa-credit-card"></i><input type="text" id="cardNum" placeholder="0000 0000 0000 0000" maxlength="19" required style="letter-spacing:1px; font-weight:600;"></div>
+                                <div class="form-row-2">
+                                    <div class="form-group form-group-ico"><label>Expiry Date</label><i class="far fa-calendar-alt"></i><input type="text" id="cardExp" placeholder="MM/YY" maxlength="5" required style="font-weight:600;"></div>
+                                    <div class="form-group form-group-ico"><label>Security Code (CVV)</label><i class="fas fa-lock"></i><input type="text" id="cardCvv" placeholder="123" maxlength="4" required style="font-weight:600;"></div>
+                                </div>
+                                <div class="form-group form-group-ico"><label>Name on Card</label><i class="far fa-user-circle"></i><input type="text" id="cardName" placeholder="JOHN DOE" required style="text-transform:uppercase;"></div>
+                            </div>
+                            </div>
+                            <div class="checkout-nav" style="border-top:1px solid var(--gray-200); padding-top:20px; margin-top:30px;">
+                                <button type="button" class="btn btn-outline" id="backToShipping"><i class="fas fa-arrow-left"></i> Edit Shipping</button>
+                                <button type="submit" class="btn btn-primary" style="padding:12px 30px;">Review Final Order <i class="fas fa-arrow-right"></i></button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="checkout-step-panel" id="stepConfirm" style="display:none">
+                        <h3>Review Your Order</h3>
+                        <div class="confirm-shipping" id="confirmShipping"></div>
+                        <div class="confirm-payment" id="confirmPayment"></div>
+                        <div class="checkout-nav"><button type="button" class="btn btn-outline" id="backToPayment"><i class="fas fa-arrow-left"></i> Back</button><button type="button" class="btn btn-primary" id="placeOrderBtn"><i class="fas fa-check"></i> Place Order</button></div>
+                    </div>
+                    <div class="checkout-step-panel" id="stepSuccess" style="display:none">
+                        <div class="order-success">
+                            <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                            <h2>Order Placed Successfully!</h2>
+                            <p>Thank you for your purchase. Your order #<span id="orderNum"></span> has been placed.</p>
+                            <p>A confirmation email will be sent to your email address.</p>
+                            <button class="btn btn-primary" id="continueShopping">Continue Shopping</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="checkout-right">
+                    <h3 style="display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--card-border); padding-bottom:15px; margin-bottom:20px;"><i class="fas fa-shopping-bag" style="color:var(--primary)"></i> Order Summary</h3>
+                    <div class="checkout-items" id="checkoutItems" style="background:#fff; border-radius:10px; padding:10px; margin-bottom:25px; box-shadow:0 2px 8px rgba(0,0,0,0.03);"></div>
+                    
+                    <div class="checkout-summary" style="background:var(--gray-50); border-radius:10px; padding:20px; border:1px solid var(--gray-200);">
+                        <div class="cart-summary-row" style="margin-bottom:12px; font-weight:500;"><span>Subtotal</span><span id="coSubtotal">$0.00</span></div>
+                        <div class="cart-summary-row" id="coDiscountRow" style="display:none; margin-bottom:12px; font-weight:700; background:rgba(22, 163, 74, 0.1); padding:8px 12px; border-radius:6px; color:var(--green);"><span>Discount Saved!</span><span id="coDiscount">-$0.00</span></div>
+                        <div class="cart-summary-row" style="margin-bottom:12px; font-weight:500;"><span>Shipping Ext.</span><span id="coShipping">Free</span></div>
+                        <div class="cart-summary-row" style="margin-bottom:12px; font-weight:500;"><span>Estimated Tax</span><span id="coTax">$0.00</span></div>
+                        <div class="cart-summary-row cart-total-row" style="margin-top:15px; padding-top:15px; border-top:2px dashed var(--gray-300); font-size:1.3rem;"><span>Grand Total</span><span id="coTotal" style="color:var(--primary)">$0.00</span></div>
+                    </div>
+                    
+                    <div style="margin-top:20px; text-align:center;">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Norton_by_Symantec_logo.svg/512px-Norton_by_Symantec_logo.svg.png" style="height:25px; opacity:0.6; filter:grayscale(100%); mix-blend-mode:multiply; margin-bottom:10px;">
+                        <p style="font-size:0.75rem; color:var(--gray-500);"><i class="fas fa-lock" style="color:var(--green)"></i> 256-bit SSL Secured Encryption</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <!-- Scroll to top -->
+    <button class="scroll-top" id="scrollTop"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Search Results Dropdown -->
+    <div class="search-dropdown" id="searchDropdown"></div>
+
+    <!-- Floating Action Button -->
+    <button class="fab-chat" id="fabChat" onclick="toast('Thanks for messaging. Our AI support will be with you shortly.', 'info')"><i class="fas fa-comment-dots"></i></button>
+
+    <script src="app.js?v=8"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "2",
+    "name": "TitanTech Gaming Voucher",
+    "providerName": "TitanTech",
+    "providerUrl": "nvidia.com",
+    "price": 100,
+    "value": 100,
+    "expiresAt": "2026-12-31T23:59:59.000Z",
+    "bg1": "#064e3b",
+    "bg2": "#10b981",
+    "textColor": "#ffffff",
+    "badge": "Gaming",
+    "appliesTo": [
+      "electronics"
+    ]
+  },
+  {
+    "id": "3",
+    "name": "LuxeLife Boutique Card",
+    "providerName": "LuxeLife Imports",
+    "providerUrl": "louisvuitton.com",
+    "price": 250,
+    "value": 250,
+    "expiresAt": "2026-11-01T23:59:59.000Z",
+    "bg1": "#4a044e",
+    "bg2": "#c026d3",
+    "textColor": "#fae8ff",
+    "badge": "Luxury",
+    "appliesTo": [
+      "fashion",
+      "accessories"
+    ]
+  },
+  {
+    "id": "4",
+    "name": "Apple Ecosystem Gift",
+    "providerName": "Apple Inc.",
+    "providerUrl": "apple.com",
+    "price": 50,
+    "value": 50,
+    "expiresAt": "2028-01-01T23:59:59.000Z",
+    "bg1": "#ffffff",
+    "bg2": "#e2e8f0",
+    "textColor": "#0f172a",
+    "badge": "Tech",
+    "appliesTo": [
+      "electronics",
+      "home"
+    ]
+  }
+]

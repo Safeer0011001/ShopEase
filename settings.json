@@ -1,0 +1,13 @@
+{
+  "maintenance": false,
+  "geminiApiKey": "AIzaSyCkcSe5Sk_0PaJk-qpDOkfZgATUlPt0QhA",
+  "layout": [
+    "hero",
+    "categories",
+    "products",
+    "deals",
+    "trending",
+    "reviews",
+    "vendors"
+  ]
+}

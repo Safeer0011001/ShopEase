@@ -1,0 +1,14 @@
+[
+  {
+    "id": "e43aa22f",
+    "url": "www.pornhub.com",
+    "events": [
+      "product.added",
+      "product.updated",
+      "product.deleted"
+    ],
+    "secret": "7e42a2c786ffb4288fcd62bc0da3c71a",
+    "active": true,
+    "createdAt": "2026-03-27T11:50:08.210Z"
+  }
+]

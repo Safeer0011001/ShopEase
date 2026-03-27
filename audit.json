@@ -1,0 +1,972 @@
+[
+  {
+    "id": "2b529792-2505-4b8c-8ed2-64cf05bcf2d2",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LAYOUT_UPDATED",
+    "details": "Reordered storefront UI sections",
+    "ip": "::1",
+    "timestamp": "2026-03-27T16:15:39.883Z"
+  },
+  {
+    "id": "80127c89-ace9-45ea-9fe0-1491c738d29b",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LAYOUT_UPDATED",
+    "details": "Reordered storefront UI sections",
+    "ip": "::1",
+    "timestamp": "2026-03-27T16:15:09.637Z"
+  },
+  {
+    "id": "61d7511c-b46d-4771-83b2-8314fb799495",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "PRODUCT_UPDATED",
+    "details": "Updated \"Women's Leather Handbag\" (ID: 2) — Price: $129.99 → $129999.99",
+    "ip": "::1",
+    "timestamp": "2026-03-27T16:12:55.104Z"
+  },
+  {
+    "id": "c828e1ba-6fd3-47a9-9fa1-c137d2d4353e",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "PRODUCT_UPDATED",
+    "details": "Updated \"Women's Leather Handbag\" (ID: 2) — Price: $129.99 → $129.99",
+    "ip": "::1",
+    "timestamp": "2026-03-27T16:12:10.769Z"
+  },
+  {
+    "id": "c0f22b85-9cd8-4a90-98ff-6cfb95a454b5",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T16:10:52.648Z"
+  },
+  {
+    "id": "41d90535-c5a7-48a3-8335-4e2c2387feda",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "PRODUCT_UPDATED",
+    "details": "Updated \"Women's Leather Handbag\" (ID: 2) — Price: $129.99 → $129.99",
+    "ip": "::1",
+    "timestamp": "2026-03-27T16:03:43.429Z"
+  },
+  {
+    "id": "a83590ca-a558-452e-86ea-bdae46c4b804",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "PRODUCT_UPDATED",
+    "details": "Updated \"Women's Leather Handbag\" (ID: 2) — Price: $129.99 → $129.99",
+    "ip": "::1",
+    "timestamp": "2026-03-27T16:02:26.754Z"
+  },
+  {
+    "id": "d948b3ae-ac62-423b-8233-7f2755ccc136",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T16:01:14.109Z"
+  },
+  {
+    "id": "aeae7a32-f52c-4500-82be-12d39d2a491e",
+    "userId": null,
+    "username": "admin",
+    "role": null,
+    "action": "LOGIN_FAILED",
+    "details": "Failed login attempt for \"admin\"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T15:43:38.632Z"
+  },
+  {
+    "id": "61817c19-5498-4462-b2bb-8c6805563b71",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "MFA_FAILED",
+    "details": "2FA verification failed",
+    "ip": "::1",
+    "timestamp": "2026-03-27T15:43:35.530Z"
+  },
+  {
+    "id": "6e4df060-0ab5-4968-b2af-d276dd4f4e7e",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T15:30:22.628Z"
+  },
+  {
+    "id": "11a46ee0-37b8-4470-ba2c-e4997a9c600f",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "PRODUCT_UPDATED",
+    "details": "Updated \"Women's Leather Handbag\" (ID: 2) — Price: $129.98928571428573 → $129.99",
+    "ip": "::1",
+    "timestamp": "2026-03-27T15:08:28.253Z"
+  },
+  {
+    "id": "e68855ec-445d-47fa-bfc8-91fe29e17612",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "PRODUCT_DELETED",
+    "details": "Deleted \"eeee\" (ID: 17, SKU: SE-DAF9F1)",
+    "ip": "::1",
+    "timestamp": "2026-03-27T15:06:58.465Z"
+  },
+  {
+    "id": "1ff59678-3769-4207-add9-a759274d4a50",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "BANNER_DELETED",
+    "details": "Deleted banner \"Fuck Me Harder Baby \"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T15:06:06.181Z"
+  },
+  {
+    "id": "7b44b37d-16e7-4db5-ad1f-b13888b3aa2c",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T15:05:28.228Z"
+  },
+  {
+    "id": "4c3774fd-1b54-4991-be6c-154601f9ed62",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T14:36:59.751Z"
+  },
+  {
+    "id": "3fc8bdae-4385-42e7-815b-6439c64faa0c",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "MFA_ENABLED",
+    "details": "2FA authentication enabled",
+    "ip": "::1",
+    "timestamp": "2026-03-27T14:36:18.325Z"
+  },
+  {
+    "id": "32b2a00b-1505-429d-9102-a09a8c9e78bf",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T14:34:17.744Z"
+  },
+  {
+    "id": "d0122524-b565-44a0-85f2-e700f012180a",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T14:10:18.582Z"
+  },
+  {
+    "id": "59270730-da9f-413b-83c6-a0b2fb868527",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T14:10:16.836Z"
+  },
+  {
+    "id": "188fcbe1-e320-4743-b5df-b865cdd90141",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::ffff:127.0.0.1",
+    "timestamp": "2026-03-27T14:10:16.748Z"
+  },
+  {
+    "id": "5b60afd9-09cf-466e-ac31-178e409de549",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:51:45.900Z"
+  },
+  {
+    "id": "52a25dcb-dc33-4cf4-9ffd-d91910fd8ea8",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "GIFTCARD_UPDATED",
+    "details": "Updated giftcard \"FUCK YOUR GIRL ALL NIGHT \"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:31:49.477Z"
+  },
+  {
+    "id": "d2133dc2-fe79-4c91-8da9-3e90bd4b77f7",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:29:24.304Z"
+  },
+  {
+    "id": "50d9088d-21e7-41f5-94c4-bffddea904c1",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:18:26.464Z"
+  },
+  {
+    "id": "0307ab74-2b2b-4dd0-b39a-cc1dfcb2b0e1",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:18:25.869Z"
+  },
+  {
+    "id": "4b03d65b-a16e-483b-b649-6337615b7499",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:18:25.754Z"
+  },
+  {
+    "id": "ecac296d-cb23-4ef7-937f-f6a741bc8e8d",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:15:12.674Z"
+  },
+  {
+    "id": "6012a1ef-c507-480f-936a-a72f986b219b",
+    "userId": "usr_003",
+    "username": "support",
+    "role": "support_agent",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:15:07.758Z"
+  },
+  {
+    "id": "8b9e9fd2-d61f-41b7-ba1d-1165dd041dd6",
+    "userId": "usr_003",
+    "username": "support",
+    "role": "support_agent",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:14:51.288Z"
+  },
+  {
+    "id": "9419ec38-e204-4782-bc93-16bca56fe7d0",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:14:43.417Z"
+  },
+  {
+    "id": "a5c420d5-0e32-4de4-a967-049e902ed0d1",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "GIFTCARD_UPDATED",
+    "details": "Updated giftcard \"Platinum Executive Pass\"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:08:44.152Z"
+  },
+  {
+    "id": "b5d29020-9a2e-49eb-b41a-e2ac209005c3",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:06:42.972Z"
+  },
+  {
+    "id": "ec37375d-cc7f-4a2f-9bc8-3273f0a68a50",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:01:39.946Z"
+  },
+  {
+    "id": "903a2653-9443-4f79-98ec-1905204176d6",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:01:39.193Z"
+  },
+  {
+    "id": "144dd849-a13d-43a1-af97-b1d5845de89e",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T13:01:39.122Z"
+  },
+  {
+    "id": "11c03b00-a73b-49ea-8ab6-b5a61fbb7b50",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T12:21:21.463Z"
+  },
+  {
+    "id": "460d1e92-e443-4aaf-afb9-667146cfe3d5",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T12:21:20.673Z"
+  },
+  {
+    "id": "fd853abb-3c72-42a0-9b0d-b35552511c90",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T12:21:20.588Z"
+  },
+  {
+    "id": "7aaf5d4d-8a1e-43cd-baeb-cef5d4162a31",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T12:04:55.860Z"
+  },
+  {
+    "id": "41308201-26c2-4dbf-85f1-6293f6936f93",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T12:04:55.146Z"
+  },
+  {
+    "id": "433b5b4d-410b-4816-814c-24347288a6b7",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T12:04:55.050Z"
+  },
+  {
+    "id": "5eb2d3fc-d622-46ea-b24a-a7186dffca56",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "BACKUP_CREATED",
+    "details": "Backup \"backup_2026-03-27T11-51-13-186Z\" created",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:51:13.202Z"
+  },
+  {
+    "id": "ccc65afc-97e9-41c6-9b50-8786cb2ee5d7",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "WEBHOOK_CREATED",
+    "details": "Webhook created for www.pornhub.com",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:50:08.211Z"
+  },
+  {
+    "id": "be4c7e5e-c169-40d8-94d8-d88229db3e99",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LAYOUT_UPDATED",
+    "details": "Reordered storefront UI sections",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:49:03.813Z"
+  },
+  {
+    "id": "e5b42942-276c-4735-92a7-d0d1d3cdcb18",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LAYOUT_UPDATED",
+    "details": "Reordered storefront UI sections",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:48:46.660Z"
+  },
+  {
+    "id": "5f0d7b94-a96c-4965-b99c-e30a306a3a87",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LAYOUT_UPDATED",
+    "details": "Reordered storefront UI sections",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:48:17.674Z"
+  },
+  {
+    "id": "265955c9-d30b-44e9-b9cf-ffa4beff70f7",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LAYOUT_UPDATED",
+    "details": "Reordered storefront UI sections",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:48:00.829Z"
+  },
+  {
+    "id": "98997ef1-ec38-4cdc-9dd2-4e3109059183",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "BANNER_CREATED",
+    "details": "Created banner \"Fuck Me Harder Baby \"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:45:24.040Z"
+  },
+  {
+    "id": "5044b670-1780-471e-acfa-07b3df4f91bd",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:44:46.177Z"
+  },
+  {
+    "id": "3992b027-8cbf-4076-8ac5-1ee80dfae3e9",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:31:56.615Z"
+  },
+  {
+    "id": "5b858585-d769-46b2-be71-4ce8c20b7745",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:31:54.980Z"
+  },
+  {
+    "id": "1e975d48-3c74-4cdd-bbde-a96b3c25438c",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:31:54.580Z"
+  },
+  {
+    "id": "57bf13d8-d094-4e08-bd83-29e46df2bf2a",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:31:44.038Z"
+  },
+  {
+    "id": "0edc7cca-53a7-4c26-a0f6-24f2d9b196ab",
+    "userId": null,
+    "username": "admin",
+    "role": null,
+    "action": "LOGIN_FAILED",
+    "details": "Failed login attempt for \"admin\"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:31:38.066Z"
+  },
+  {
+    "id": "01c17bd8-3123-4ca9-9221-8771996159d3",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:29:48.341Z"
+  },
+  {
+    "id": "8fc434ae-fe3c-4b8a-bee9-ec2117201605",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:29:47.669Z"
+  },
+  {
+    "id": "e79b97d0-4703-4377-b0ec-c14e9fc85d2e",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:29:47.609Z"
+  },
+  {
+    "id": "87f37c92-b072-4d54-be97-7e19bfa6775e",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "BANNER_CREATED",
+    "details": "Created banner \"Fuck Me Harder Baby \"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:22:29.592Z"
+  },
+  {
+    "id": "31c35b49-07c8-41b9-ab7f-9ce20e8fc8ab",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "BANNER_DELETED",
+    "details": "Deleted banner \"New Arrivals\"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:14:36.929Z"
+  },
+  {
+    "id": "b2305fba-8e85-4310-8e5d-55f595dd180d",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "BANNER_DELETED",
+    "details": "Deleted banner \"Premium Collection\"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:14:35.233Z"
+  },
+  {
+    "id": "a48e8931-1f8b-4bd5-bbb2-9ef8851125ad",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "BANNER_DELETED",
+    "details": "Deleted banner \"Spring Sale 2026\"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:14:25.955Z"
+  },
+  {
+    "id": "245cde9e-2cd1-44d0-9873-734974e6d95e",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:13:42.962Z"
+  },
+  {
+    "id": "4e0c1c23-ae7f-4441-bd82-1ee9e00311a9",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:12:23.475Z"
+  },
+  {
+    "id": "dbb5daaf-c404-46de-96c5-01d88d41057d",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:08:26.547Z"
+  },
+  {
+    "id": "846ab16d-ec43-4301-b2d9-0132c01ce8cd",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:08:25.809Z"
+  },
+  {
+    "id": "62ae64f4-70cd-4557-9633-5ca5cdaf2d4f",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T11:08:25.725Z"
+  },
+  {
+    "id": "5af89fb7-f029-4c6e-881d-875ed95172c0",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:49:47.723Z"
+  },
+  {
+    "id": "f5905efe-bde2-4c68-b404-8822cae3c3db",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:49:46.966Z"
+  },
+  {
+    "id": "4792504e-3df4-4ffd-ad3f-26dd29045374",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:49:46.756Z"
+  },
+  {
+    "id": "7f07e503-c262-4a56-b660-477d4fe1d585",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:31:08.246Z"
+  },
+  {
+    "id": "402b2b2e-c8c5-47b9-af0c-01f0dc77869f",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:31:07.087Z"
+  },
+  {
+    "id": "ff1e2089-dedb-412e-b5d3-4e09d24b5191",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:31:06.877Z"
+  },
+  {
+    "id": "47971740-a9ad-4cc1-add2-e71dac541e17",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "DYNAMIC_PRICING",
+    "details": "Applied \"demand\" pricing strategy to 1 products",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:19:54.930Z"
+  },
+  {
+    "id": "2f928ad7-32e4-4b9a-bfb8-b0b4bd9b3bff",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "DYNAMIC_PRICING",
+    "details": "Applied \"clearance\" pricing strategy to 13 products",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:19:46.507Z"
+  },
+  {
+    "id": "8b0e2285-67e8-450c-8773-c4bac54fc911",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "PROMO_CREATED",
+    "details": "Created promotion \"summer sale\"",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:17:56.739Z"
+  },
+  {
+    "id": "2c7a4e69-96a7-4cf4-bb2e-dad137bcd86d",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:17:21.645Z"
+  },
+  {
+    "id": "0182eb21-fd89-4fbb-b1ec-8d1b20fedd6a",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:17:20.145Z"
+  },
+  {
+    "id": "0c8b096e-1b0b-48bf-b44a-5c4413cb9faa",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:17:19.988Z"
+  },
+  {
+    "id": "683b2e68-2f99-4424-9cf0-213fbab3b97c",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:09:29.576Z"
+  },
+  {
+    "id": "7211b1b7-a840-44ec-ad3e-7f59767a4966",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "SETTINGS_UPDATED",
+    "details": "Settings changed: {\"maintenance\":false}",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:08:07.964Z"
+  },
+  {
+    "id": "c3f1cd03-c70e-4107-9695-690a95c296dd",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "SETTINGS_UPDATED",
+    "details": "Settings changed: {\"maintenance\":true}",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:08:01.154Z"
+  },
+  {
+    "id": "aedb9615-4ef1-4bee-b9c7-697f428256c2",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "SETTINGS_UPDATED",
+    "details": "Settings changed: {\"geminiApiKey\":\"AIzaSyCkcSe5Sk_0PaJk-qpDOkfZgATUlPt0QhA\"}",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:07:40.620Z"
+  },
+  {
+    "id": "ee0e3e84-e4dd-44dd-88db-9b92a78e9c5a",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T10:07:33.301Z"
+  },
+  {
+    "id": "d36f9cac-d411-401c-bea1-8b6d5b7903ec",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "SETTINGS_UPDATED",
+    "details": "Settings changed: {\"geminiApiKey\":\"AIzaSyCkcSe5Sk_0PaJk-qpDOkfZgATUlPt0QhA\"}",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:59:03.784Z"
+  },
+  {
+    "id": "f20718a7-534d-4f72-9453-cc7167888ca3",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:58:54.353Z"
+  },
+  {
+    "id": "ad2ea056-2a25-4db0-b9a4-f1ed50c17f09",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGOUT",
+    "details": "Admin logout",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:58:52.739Z"
+  },
+  {
+    "id": "c7ef8f6f-5228-4edb-92c7-b5cebdc7d89d",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:58:52.564Z"
+  },
+  {
+    "id": "b5fa0c1e-ea91-4bd1-8835-0b60c35585cd",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "SETTINGS_UPDATED",
+    "details": "Settings changed: {\"geminiApiKey\":\"AIzaSyCkcSe5Sk_0PaJk-qpDOkfZgATUlPt0QhA\"}",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:48:54.085Z"
+  },
+  {
+    "id": "3711ae46-6203-4c9c-a363-327db7241303",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "SETTINGS_UPDATED",
+    "details": "Settings changed: {\"geminiApiKey\":\"AIzaSyBE-dHcamAWoPdLN_TSz0aY4bfN77puzZg\"}",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:47:44.791Z"
+  },
+  {
+    "id": "201c8485-49c1-4aad-b0ff-2f73bb8f2362",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "SETTINGS_UPDATED",
+    "details": "Settings changed: {\"geminiApiKey\":\"AIzaSyBuWzu6KHPGFh_ZYC6WcaePDPD_Kx1JIKI\"}",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:46:17.080Z"
+  },
+  {
+    "id": "ab869b07-908d-4863-bf08-59b8bfe74f84",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "SETTINGS_UPDATED",
+    "details": "Settings changed: {\"geminiApiKey\":\"AIzaSyDesnA1ZC_bY-bIZchssSvHJ_DYlAmhMpY\"}",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:44:15.035Z"
+  },
+  {
+    "id": "15347e4c-b84f-47ee-838a-d4c7f1ad8843",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "SETTINGS_UPDATED",
+    "details": "Settings changed: {\"geminiApiKey\":\"AIzaSyBSSq0QgZayAHQ83EEdzq_uS_xTL34ZcSs\"}",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:43:41.943Z"
+  },
+  {
+    "id": "7a64f716-d3b8-438b-b42e-4f75d632d906",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:38:27.377Z"
+  },
+  {
+    "id": "152cccfa-ad6a-4ba5-ad10-c88b5591af2c",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "PRODUCT_UPDATED",
+    "details": "Updated \"Women's Leather Handbag\" (ID: 2) — Price: $129.98928571428573 → $129.98928571428573",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:27:43.091Z"
+  },
+  {
+    "id": "1f2c52bb-4c26-4325-8596-a3dfddfe1de5",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "BACKUP_CREATED",
+    "details": "Backup \"backup_2026-03-27T09-19-57-804Z\" created",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:19:57.832Z"
+  },
+  {
+    "id": "29c37b81-e9df-43bc-89f1-eda7d58958bd",
+    "userId": "usr_001",
+    "username": "admin",
+    "role": "super_admin",
+    "action": "LOGIN",
+    "details": "Admin login successful",
+    "ip": "::1",
+    "timestamp": "2026-03-27T09:16:52.212Z"
+  }
+]

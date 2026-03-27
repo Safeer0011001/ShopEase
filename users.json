@@ -1,0 +1,32 @@
+[
+  {
+    "id": "usr_001",
+    "username": "admin",
+    "password": "84d9c4b849506b6d8f8075a9000e7e0a254be71060ea889fad3c88395988f4fc",
+    "role": "super_admin",
+    "displayName": "Super Administrator",
+    "mfaEnabled": true,
+    "mfaSecret": "IFTFCNTZIJBH2QCJFQUVMML3MYXWKOCRGJGHIPDCGF6S4ILQPBEA",
+    "createdAt": "2026-03-27T09:14:58.205Z"
+  },
+  {
+    "id": "usr_002",
+    "username": "manager",
+    "password": "866485796cfa8d7c0cf7111640205b83076433547577511d81f8030ae99ecea5",
+    "role": "manager",
+    "displayName": "Store Manager",
+    "mfaEnabled": false,
+    "mfaSecret": null,
+    "createdAt": "2026-03-27T09:14:58.206Z"
+  },
+  {
+    "id": "usr_003",
+    "username": "support",
+    "password": "a67d22cef2f6639d71b8901b5b2bbee4a2400d92c70e60c179c0fd76d72d6c23",
+    "role": "support_agent",
+    "displayName": "Support Agent",
+    "mfaEnabled": false,
+    "mfaSecret": null,
+    "createdAt": "2026-03-27T09:14:58.206Z"
+  }
+]

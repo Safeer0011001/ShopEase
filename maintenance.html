@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ShopEase — Under Maintenance</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#111827;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wrap{text-align:center;padding:40px;max-width:520px}
+.gear{font-size:4rem;animation:spin 4s linear infinite;display:inline-block;margin-bottom:24px}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:2rem;font-weight:800;margin-bottom:12px;background:linear-gradient(135deg,#FF6B35,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+p{color:#9ca3af;font-size:1rem;line-height:1.7;margin-bottom:24px}
+.bar{width:200px;height:4px;background:#374151;border-radius:2px;margin:0 auto 20px;overflow:hidden}
+.bar-inner{width:40%;height:100%;background:linear-gradient(90deg,#FF6B35,#f59e0b);border-radius:2px;animation:load 1.5s ease-in-out infinite}
+@keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+.info{font-size:.8rem;color:#4b5563}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="gear">⚙️</div>
+<h1>We'll Be Right Back!</h1>
+<p>Our store is currently undergoing scheduled maintenance. We're working hard to improve your shopping experience.</p>
+<div class="bar"><div class="bar-inner"></div></div>
+<div class="info">Expected to be back shortly • ShopEase Team</div>
+</div>
+<script>
+// Auto-refresh when maintenance is turned off
+function checkMaintenance(){
+    try{
+        const es=new EventSource('/api/live');
+        es.onmessage=(e)=>{
+            try{
+                const msg=JSON.parse(e.data);
+                if(msg.type==='maintenance'&&msg.data&&!msg.data.maintenance){
+                    window.location.href='/';
+                }
+            }catch(err){}
+        };
+        es.onerror=()=>{es.close();setTimeout(checkMaintenance,5000);};
+    }catch(e){
+        // Fallback: poll every 5 seconds
+        setInterval(()=>{
+            fetch('/api/products').then(r=>{if(r.ok)window.location.href='/';}).catch(()=>{});
+        },5000);
+    }
+}
+checkMaintenance();
+</script>
+</body>
+</html>

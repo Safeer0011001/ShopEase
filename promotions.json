@@ -1,0 +1,16 @@
+[
+  {
+    "id": "f14cab22",
+    "name": "summer sale",
+    "rules": "hahd  hkhoidja",
+    "discountType": "bogo",
+    "discountValue": 20,
+    "conditions": {},
+    "minTotal": 2222,
+    "freeShipping": true,
+    "active": true,
+    "usageCount": 0,
+    "createdAt": "2026-03-27T10:17:56.738Z",
+    "expiresAt": "2026-03-17"
+  }
+]

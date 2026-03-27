@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase Admin — Enterprise Command Center</title>
+    <meta name="description" content="ShopEase Enterprise Admin Dashboard - Tier-1 eCommerce Management Platform">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <!-- Command Palette Overlay (Ctrl+K) -->
+    <div class="cmd-palette-overlay" id="cmdPalette">
+        <div class="cmd-palette-box">
+            <div class="cmd-palette-header">
+                <i class="fas fa-search"></i>
+                <input type="text" id="cmdInput" placeholder="Type a command, search products, or navigate..." autocomplete="off">
+                <kbd>ESC</kbd>
+            </div>
+            <div class="cmd-palette-results" id="cmdResults">
+                <div class="cmd-section-label">Quick Actions</div>
+                <div class="cmd-item" data-action="nav:dashboard"><i class="fas fa-chart-line"></i><span>Go to Dashboard</span><kbd>⌘1</kbd></div>
+                <div class="cmd-item" data-action="nav:products"><i class="fas fa-box"></i><span>Go to Products</span><kbd>⌘2</kbd></div>
+                <div class="cmd-item" data-action="nav:add"><i class="fas fa-plus-circle"></i><span>Add New Product</span><kbd>⌘N</kbd></div>
+                <div class="cmd-item" data-action="nav:analytics"><i class="fas fa-chart-bar"></i><span>Go to Analytics</span><kbd>⌘3</kbd></div>
+                <div class="cmd-item" data-action="nav:audit"><i class="fas fa-history"></i><span>View Audit Logs</span></div>
+                <div class="cmd-item" data-action="nav:security"><i class="fas fa-shield-alt"></i><span>Security & RBAC</span></div>
+                <div class="cmd-item" data-action="nav:settings"><i class="fas fa-cog"></i><span>Go to Settings</span></div>
+                <div class="cmd-item" data-action="toggle:theme"><i class="fas fa-moon"></i><span>Toggle Dark Mode</span></div>
+                <div class="cmd-item" data-action="backup:create"><i class="fas fa-download"></i><span>Create Backup Now</span></div>
+                <div class="cmd-item" data-action="chatbot:open"><i class="fas fa-robot"></i><span>Open AI Assistant</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chatbot Sidebar -->
+    <div class="chatbot-overlay" id="chatbotOverlay">
+        <div class="chatbot-panel">
+            <div class="chatbot-header">
+                <div class="chatbot-header-left">
+                    <div class="chatbot-avatar"><i class="fas fa-robot"></i></div>
+                    <div>
+                        <h4>ShopEase AI Assistant</h4>
+                        <span class="chatbot-status">Online • Natural Language Query</span>
+                    </div>
+                </div>
+                <button class="chatbot-close" id="chatbotClose"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="chat-msg bot">
+                    <div class="chat-msg-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="chat-msg-content">
+                        <p>Hello! I'm your AI-powered admin assistant. Try asking me things like:</p>
+                        <div class="chat-suggestions">
+                            <button class="chat-suggest-btn" data-query="show out of stock">Show out of stock items</button>
+                            <button class="chat-suggest-btn" data-query="most expensive">Most expensive products</button>
+                            <button class="chat-suggest-btn" data-query="low stock">Low stock warnings</button>
+                            <button class="chat-suggest-btn" data-query="total products">Total products count</button>
+                            <button class="chat-suggest-btn" data-query="category electronics">All electronics</button>
+                            <button class="chat-suggest-btn" data-query="inventory value">Total inventory value</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="chatbot-input-row">
+                <input type="text" id="chatbotInput" placeholder="Ask me anything about your store..." autocomplete="off">
+                <button id="chatbotSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Screen -->
+    <div class="login-screen" id="loginScreen">
+        <div class="login-particles" id="loginParticles"></div>
+        <div class="login-box">
+            <div class="login-glow"></div>
+            <div class="login-badge"><i class="fas fa-shield-alt"></i> ENTERPRISE SECURE ACCESS</div>
+            <div class="login-logo">Shop<span>Ease</span></div>
+            <h2>Enterprise Command Center</h2>
+            <p>Multi-user authentication with role-based access control</p>
+            <form id="loginForm">
+                <div class="login-field">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="loginUsername" placeholder="Username" autocomplete="off" required value="admin">
+                </div>
+                <div class="login-field">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="off" required>
+                    <button type="button" class="toggle-pw" id="togglePw"><i class="fas fa-eye"></i></button>
+                </div>
+                <!-- 2FA Field (hidden by default) -->
+                <div class="login-field mfa-field" id="mfaField" style="display:none">
+                    <i class="fas fa-key"></i>
+                    <input type="text" id="loginTOTP" placeholder="Enter 6-digit 2FA code" autocomplete="off" maxlength="6" pattern="[0-9]{6}">
+                </div>
+                <div class="login-error" id="loginError"></div>
+                <button type="submit" class="admin-btn primary full login-submit-btn">
+                    <i class="fas fa-sign-in-alt"></i> Authenticate & Enter
+                </button>
+            </form>
+            <div class="login-footer">
+                <div class="login-footer-row">
+                    <span><i class="fas fa-shield-alt"></i> AES-256 Encrypted</span>
+                    <span><i class="fas fa-users-cog"></i> RBAC Enabled</span>
+                    <span><i class="fas fa-fingerprint"></i> 2FA/TOTP</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-app" id="adminApp" style="display:none">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon"><i class="fas fa-bolt"></i></div>
+                <div>
+                    <span class="logo-text">Shop<span>Ease</span></span>
+                    <span class="logo-tag">ENTERPRISE v3</span>
+                </div>
+            </div>
+            <div class="sidebar-section-label">MAIN MENU</div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <div class="nav-icon-wrap"><i class="fas fa-chart-line"></i></div>
+                    <span>Dashboard</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="products">
+                    <div class="nav-icon-wrap"><i class="fas fa-box"></i></div>
+                    <span>Products</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="add">
+                    <div class="nav-icon-wrap"><i class="fas fa-plus-circle"></i></div>
+                    <span>Add Product</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="analytics">
+                    <div class="nav-icon-wrap"><i class="fas fa-chart-bar"></i></div>
+                    <span>Analytics</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="pos">
+                    <div class="nav-icon-wrap" style="background:var(--green-light);color:var(--green)"><i class="fas fa-cash-register"></i></div>
+                    <span>Omnichannel POS</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="crm">
+                    <div class="nav-icon-wrap" style="background:var(--purple-light);color:var(--purple)"><i class="fas fa-users"></i></div>
+                    <span>VIP CRM / Customers</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+            </nav>
+            <div class="sidebar-section-label">ENTERPRISE</div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item" data-page="promotions">
+                    <div class="nav-icon-wrap"><i class="fas fa-percent"></i></div>
+                    <span>Promotions</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="abtests">
+                    <div class="nav-icon-wrap"><i class="fas fa-flask"></i></div>
+                    <span>A/B Testing</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="forecasting">
+                    <div class="nav-icon-wrap"><i class="fas fa-brain"></i></div>
+                    <span>Forecasting</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="audit">
+                    <div class="nav-icon-wrap"><i class="fas fa-history"></i></div>
+                    <span>Audit Logs</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="security">
+                    <div class="nav-icon-wrap"><i class="fas fa-shield-alt"></i></div>
+                    <span>Security</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="webhooks">
+                    <div class="nav-icon-wrap"><i class="fas fa-plug"></i></div>
+                    <span>Webhooks</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="settings">
+                    <div class="nav-icon-wrap"><i class="fas fa-cog"></i></div>
+                    <span>Settings</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="banners">
+                    <div class="nav-icon-wrap"><i class="fas fa-image"></i></div>
+                    <span>Storefront Banners</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="layout">
+                    <div class="nav-icon-wrap" style="background:var(--cyan-light);color:var(--cyan)"><i class="fas fa-layer-group"></i></div>
+                    <span>Store Layout Builder</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+                <a href="#" class="nav-item" data-page="giftcards">
+                    <div class="nav-icon-wrap" style="background:var(--red-light);color:var(--red)"><i class="fas fa-gift"></i></div>
+                    <span>Digital Gift Cards</span>
+                    <div class="nav-arrow"><i class="fas fa-chevron-right"></i></div>
+                </a>
+            </nav>
+            <div class="sidebar-section-label">SYSTEM</div>
+            <div class="sidebar-bottom">
+                <a href="/" class="nav-item" target="_blank">
+                    <div class="nav-icon-wrap"><i class="fas fa-external-link-alt"></i></div>
+                    <span>View Store</span>
+                </a>
+                <a href="#" class="nav-item" id="openChatbot">
+                    <div class="nav-icon-wrap chatbot-icon-wrap"><i class="fas fa-robot"></i></div>
+                    <span>AI Assistant</span>
+                </a>
+                <a href="#" class="nav-item logout" id="logoutBtn">
+                    <div class="nav-icon-wrap"><i class="fas fa-sign-out-alt"></i></div>
+                    <span>Logout</span>
+                </a>
+            </div>
+            <div class="sidebar-user-info" id="sidebarUserInfo">
+                <div class="sui-avatar"><i class="fas fa-user-shield"></i></div>
+                <div class="sui-details">
+                    <strong id="sidebarUserName">Administrator</strong>
+                    <span id="sidebarUserRole">Super Admin</span>
+                </div>
+            </div>
+            <div class="sidebar-server-status">
+                <div class="server-status-dot"></div>
+                <span>Server Online</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="admin-header">
+                <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+                <div class="header-breadcrumb">
+                    <span class="breadcrumb-home"><i class="fas fa-home"></i></span>
+                    <i class="fas fa-chevron-right breadcrumb-sep"></i>
+                    <span id="pageTitle">Dashboard</span>
+                </div>
+                <div class="header-right">
+                    <button class="admin-btn outline sm cmd-k-btn" id="cmdKBtn" title="Command Palette (Ctrl+K)">
+                        <i class="fas fa-search"></i> <span class="cmd-k-label">Search</span> <kbd>⌘K</kbd>
+                    </button>
+                    <button class="admin-btn outline sm currency-toggle" id="currencyToggle"><i class="fas fa-dollar-sign"></i> <span>USD</span></button>
+                    <div class="header-clock" id="headerClock"></div>
+                    <div class="live-indicator" id="liveIndicator">
+                        <span class="live-dot"></span>
+                        <span id="liveCount">0</span> Live
+                    </div>
+                    <div class="admin-avatar" id="headerAvatar">
+                        <i class="fas fa-user-shield"></i>
+                        <div class="admin-avatar-info">
+                            <strong id="headerUserName">Administrator</strong>
+                            <span id="headerUserRole">Super Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ==================== DASHBOARD PAGE ==================== -->
+            <div class="page" id="pageDashboard">
+                <div class="page-welcome">
+                    <div class="welcome-text">
+                        <h2 id="welcomeGreeting">Welcome back, Admin! 👋</h2>
+                        <p>Here's what's happening with your store today.</p>
+                    </div>
+                    <div class="welcome-date" id="welcomeDate"></div>
+                </div>
+                <div class="stats-grid" id="statsGrid"></div>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-head">
+                            <h3><i class="fas fa-bolt" style="color:var(--primary)"></i> Quick Actions</h3>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="qa-btn" onclick="showPage('add')">
+                                <div class="qa-icon"><i class="fas fa-plus-circle"></i></div>
+                                <span>Add Product</span><small>Create listing</small>
+                            </button>
+                            <button class="qa-btn" onclick="showPage('products')">
+                                <div class="qa-icon"><i class="fas fa-box"></i></div>
+                                <span>Manage Products</span><small>Edit, update, delete</small>
+                            </button>
+                            <button class="qa-btn" onclick="showPage('promotions')">
+                                <div class="qa-icon"><i class="fas fa-percent"></i></div>
+                                <span>Promotions</span><small>Discount rules</small>
+                            </button>
+                            <button class="qa-btn" onclick="showPage('forecasting')">
+                                <div class="qa-icon"><i class="fas fa-brain"></i></div>
+                                <span>Forecasting</span><small>AI predictions</small>
+                            </button>
+                            <button class="qa-btn" onclick="showPage('giftcards')">
+                                <div class="qa-icon" style="color:var(--red)"><i class="fas fa-gift"></i></div>
+                                <span style="color:var(--red)">Gift Cards</span><small>Create & Manage</small>
+                            </button>
+                            <button class="qa-btn" onclick="createBackup()">
+                                <div class="qa-icon"><i class="fas fa-download"></i></div>
+                                <span>Backup</span><small>Create snapshot</small>
+                            </button>
+                            <a href="/" target="_blank" class="qa-btn">
+                                <div class="qa-icon"><i class="fas fa-store"></i></div>
+                                <span>View Store</span><small>Open in new tab</small>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head">
+                            <h3><i class="fas fa-history" style="color:var(--blue)"></i> Recent Activity</h3>
+                        </div>
+                        <div class="activity-feed" id="activityFeed">
+                            <div class="activity-item">
+                                <div class="activity-icon green"><i class="fas fa-check"></i></div>
+                                <div class="activity-info"><strong>System Online</strong><span>Enterprise server started</span></div>
+                                <span class="activity-time">Now</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-shield-alt" style="color:var(--green)"></i> Security Overview</h3>
+                    </div>
+                    <div class="security-grid">
+                        <div class="security-item">
+                            <div class="security-icon active"><i class="fas fa-lock"></i></div>
+                            <div><strong>AES-256 Encryption</strong><span>All data encrypted</span></div>
+                            <span class="status-pill active">Active</span>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-icon active"><i class="fas fa-users-cog"></i></div>
+                            <div><strong>RBAC System</strong><span>3-tier role management</span></div>
+                            <span class="status-pill active">Active</span>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-icon active"><i class="fas fa-fingerprint"></i></div>
+                            <div><strong>2FA/TOTP</strong><span>Hardware authentication</span></div>
+                            <span class="status-pill active">Available</span>
+                        </div>
+                        <div class="security-item">
+                            <div class="security-icon active"><i class="fas fa-database"></i></div>
+                            <div><strong>Auto Backups</strong><span>Every 6 hours</span></div>
+                            <span class="status-pill active">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== PRODUCTS PAGE ==================== -->
+            <div class="page" id="pageProducts" style="display:none">
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-box" style="color:var(--primary)"></i> Product Inventory</h3>
+                        <div class="card-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="prodSearch" placeholder="Search by name, category, SKU..." class="admin-input sm">
+                            </div>
+                            <button class="admin-btn primary sm" onclick="showPage('add')"><i class="fas fa-plus"></i> Add New</button>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="admin-table" id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Badge</th><th>Rating</th><th>SKU</th><th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer" id="tableFooter">
+                        <span class="table-info" id="tableInfo">Loading products...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ADD/EDIT PRODUCT PAGE ==================== -->
+            <div class="page" id="pageAdd" style="display:none">
+                <div class="card">
+                    <div class="card-head">
+                        <h3 id="formTitle"><i class="fas fa-plus-circle" style="color:var(--primary)"></i> Add New Product</h3>
+                        <div class="card-actions">
+                            <button class="admin-btn outline sm ai-gen-btn" id="aiGenBtn" title="AI Generate Description">
+                                <i class="fas fa-magic"></i> AI Generate
+                            </button>
+                            <button class="admin-btn outline sm" onclick="resetForm();showPage('products')"><i class="fas fa-arrow-left"></i> Back</button>
+                        </div>
+                    </div>
+                    <form id="productForm" enctype="multipart/form-data">
+                        <input type="hidden" id="editId" value="">
+                        <div class="form-grid">
+                            <div class="form-section">
+                                <h4><i class="fas fa-info-circle"></i> Basic Information</h4>
+                                <div class="fg"><label>Product Name *</label><input type="text" id="fName" required class="admin-input" placeholder="e.g. Wireless Headphones"></div>
+                                <div class="form-row-2">
+                                    <div class="fg"><label>Category *</label>
+                                        <select id="fCat" class="admin-input" required>
+                                            <option value="">Select Category</option>
+                                            <option value="electronics">Electronics</option>
+                                            <option value="fashion">Fashion</option>
+                                            <option value="accessories">Accessories</option>
+                                            <option value="home">Home & Living</option>
+                                            <option value="sports">Sports</option>
+                                            <option value="beauty">Beauty</option>
+                                        </select>
+                                    </div>
+                                    <div class="fg"><label>SKU</label><input type="text" id="fSku" class="admin-input" placeholder="Auto-generated if empty"></div>
+                                </div>
+                                <div class="fg"><label>Description *</label><textarea id="fDesc" class="admin-input" rows="4" required placeholder="Product description..."></textarea></div>
+                                <!-- AI-Generated SEO Meta Fields -->
+                                <div class="ai-seo-fields" id="aiSeoFields" style="display:none">
+                                    <h4><i class="fas fa-robot"></i> AI-Generated SEO Data</h4>
+                                    <div class="fg"><label>Meta Title</label><input type="text" id="fMetaTitle" class="admin-input" placeholder="SEO meta title"></div>
+                                    <div class="fg"><label>Meta Description</label><textarea id="fMetaDesc" class="admin-input" rows="2" placeholder="SEO meta description"></textarea></div>
+                                    <div class="fg"><label>Image Alt Text</label><input type="text" id="fAltText" class="admin-input" placeholder="Image alt text"></div>
+                                    <div class="fg"><label>Tags</label><input type="text" id="fTags" class="admin-input" placeholder="Comma-separated tags"></div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <h4><i class="fas fa-dollar-sign"></i> Pricing & Stock</h4>
+                                <div class="form-row-2">
+                                    <div class="fg"><label id="lblPrice">Price (USD) *</label><input type="number" id="fPrice" step="0.01" min="0" required class="admin-input" placeholder="0.00"></div>
+                                    <div class="fg"><label id="lblOldPrice">Old Price (USD)</label><input type="number" id="fOld" step="0.01" min="0" class="admin-input" placeholder="Leave empty if no discount"></div>
+                                </div>
+                                <div class="form-row-2">
+                                    <div class="fg"><label>Stock *</label><input type="number" id="fStock" min="0" required class="admin-input" placeholder="0"></div>
+                                    <div class="fg"><label>Badge</label>
+                                        <select id="fBadge" class="admin-input">
+                                            <option value="new">New</option>
+                                            <option value="sale">Sale</option>
+                                            <option value="hot">Hot</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row-2">
+                                    <div class="fg"><label>Rating</label><input type="number" id="fRating" step="0.1" min="0" max="5" class="admin-input" value="4.0"></div>
+                                    <div class="fg"><label>Reviews</label><input type="number" id="fRevs" min="0" class="admin-input" value="0"></div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <h4><i class="fas fa-image"></i> Media</h4>
+                                <div class="fg"><label>Emoji Icon</label><input type="text" id="fEmoji" class="admin-input" placeholder="📦" value="📦"></div>
+                                <div class="fg">
+                                    <label>Primary Product Image</label>
+                                    <div class="image-source-tabs">
+                                        <button type="button" class="img-tab active" data-target="upload" onclick="switchImageTab('upload')"><i class="fas fa-upload"></i> File Upload</button>
+                                        <button type="button" class="img-tab" data-target="url" onclick="switchImageTab('url')"><i class="fas fa-link"></i> Image URL</button>
+                                    </div>
+                                    <div class="upload-area" id="uploadArea">
+                                        <input type="file" id="fImage" accept="image/*" hidden>
+                                        <div class="upload-placeholder" id="uploadPlaceholder">
+                                            <i class="fas fa-cloud-upload-alt"></i>
+                                            <p>Click or drag to upload image</p>
+                                            <span>JPG, PNG, WebP up to 5MB</span>
+                                        </div>
+                                        <img id="imagePreview" class="img-preview" style="display:none">
+                                    </div>
+                                    <div class="image-url-area" id="imageUrlArea" style="display:none">
+                                        <div class="image-url-input-row">
+                                            <input type="text" id="fImageUrl" class="admin-input" placeholder="https://example.com/image.jpg">
+                                            <button type="button" class="admin-btn outline sm" id="previewUrlBtn"><i class="fas fa-eye"></i> Preview</button>
+                                        </div>
+                                        <img id="urlPreview" class="img-preview" style="display:none;margin-top:10px;border-radius:var(--radius-sm);border:1px solid var(--border)">
+                                        <p class="image-url-hint"><i class="fas fa-info-circle"></i> Paste a direct link to the image file</p>
+                                    </div>
+                                </div>
+                                <div style="margin-top:18px; padding-top:18px; border-top:1px dashed var(--border);">
+                                    <label style="font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:8px; margin-bottom:12px;"><i class="fas fa-images" style="color:var(--primary)"></i> Additional Gallery Media <span style="font-size:0.7rem; color:var(--text-muted); font-weight:400;">(Optional)</span></label>
+                                    <div class="form-row-2">
+                                        <div class="fg">
+                                            <label><i class="fas fa-camera" style="color:var(--blue); margin-right:4px;"></i> Image 2 URL</label>
+                                            <input type="text" id="fImage2Url" class="admin-input" placeholder="https://example.com/angle2.jpg">
+                                            <img id="img2Preview" class="img-preview" style="display:none; margin-top:8px; max-height:100px; border-radius:6px; border:1px solid var(--border);">
+                                        </div>
+                                        <div class="fg">
+                                            <label><i class="fas fa-camera-retro" style="color:var(--purple); margin-right:4px;"></i> Image 3 URL</label>
+                                            <input type="text" id="fImage3Url" class="admin-input" placeholder="https://example.com/angle3.jpg">
+                                            <img id="img3Preview" class="img-preview" style="display:none; margin-top:8px; max-height:100px; border-radius:6px; border:1px solid var(--border);">
+                                        </div>
+                                    </div>
+                                    <div class="fg" style="margin-top:12px;">
+                                        <label><i class="fas fa-video" style="color:var(--red); margin-right:4px;"></i> Product Video URL</label>
+                                        <input type="text" id="fVideoUrl" class="admin-input" placeholder="https://youtube.com/watch?v=... or direct .mp4 link">
+                                        <p class="image-url-hint" style="margin-top:4px;"><i class="fas fa-info-circle"></i> Accepts YouTube links or direct MP4/WebM URLs</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-section">
+                                <h4><i class="fas fa-palette"></i> Variants</h4>
+                                <div class="fg">
+                                    <label>Colors</label>
+                                    <div class="color-picker-row" id="colorPicker">
+                                        <input type="color" id="colorInput" value="#222222" class="color-input">
+                                        <button type="button" class="admin-btn outline sm" id="addColorBtn"><i class="fas fa-plus"></i> Add</button>
+                                    </div>
+                                    <div class="color-tags" id="colorTags"></div>
+                                </div>
+                                <div class="fg">
+                                    <label>Sizes</label>
+                                    <div class="size-input-row">
+                                        <input type="text" id="sizeInput" class="admin-input sm" placeholder="e.g. S, M, L">
+                                        <button type="button" class="admin-btn outline sm" id="addSizeBtn"><i class="fas fa-plus"></i> Add</button>
+                                    </div>
+                                    <div class="size-tags" id="sizeTags"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="button" class="admin-btn outline" onclick="resetForm()"><i class="fas fa-undo"></i> Reset</button>
+                            <button type="submit" class="admin-btn primary" id="submitBtn"><i class="fas fa-save"></i> Save Product</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ==================== ANALYTICS PAGE ==================== -->
+            <div class="page" id="pageAnalytics" style="display:none">
+                <div class="analytics-grid">
+                    <div class="card analytics-card">
+                        <div class="card-head"><h3><i class="fas fa-layer-group" style="color:var(--primary)"></i> Category Breakdown</h3></div>
+                        <div class="category-bars" id="categoryBars"></div>
+                    </div>
+                    <div class="card analytics-card">
+                        <div class="card-head"><h3><i class="fas fa-chart-pie" style="color:var(--blue)"></i> Stock Health</h3></div>
+                        <div class="stock-health" id="stockHealth"></div>
+                    </div>
+                    <div class="card analytics-card full-width">
+                        <div class="card-head"><h3><i class="fas fa-list-ol" style="color:var(--green)"></i> Top Products by Rating</h3></div>
+                        <div class="top-products" id="topProducts"></div>
+                    </div>
+                    <div class="card analytics-card full-width">
+                        <div class="card-head"><h3><i class="fas fa-coins" style="color:var(--yellow)"></i> Price Distribution</h3></div>
+                        <div class="price-dist" id="priceDist"></div>
+                    </div>
+                    <!-- Customer LTV & Cohort Analysis -->
+                    <div class="card analytics-card full-width">
+                        <div class="card-head"><h3><i class="fas fa-users" style="color:var(--purple)"></i> Customer LTV & Cohort Analysis</h3></div>
+                        <div class="ltv-section" id="ltvSection"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== PROMOTIONS PAGE ==================== -->
+            <div class="page" id="pagePromotions" style="display:none">
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-percent" style="color:var(--primary)"></i> Advanced Promotion Rule Engine</h3>
+                        <button class="admin-btn primary sm" id="addPromoBtn"><i class="fas fa-plus"></i> Create Promotion</button>
+                    </div>
+                    <div class="promo-list" id="promoList">
+                        <div class="empty-state"><i class="fas fa-tag"></i><p>No promotions yet. Create your first advanced promotion rule.</p></div>
+                    </div>
+                </div>
+                <!-- Create Promotion Form Modal -->
+                <div class="promo-form-card card" id="promoFormCard" style="display:none">
+                    <div class="card-head">
+                        <h3><i class="fas fa-plus-circle" style="color:var(--primary)"></i> New Promotion Rule</h3>
+                        <button class="admin-btn outline sm" onclick="document.getElementById('promoFormCard').style.display='none'"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="promo-form-body">
+                        <div class="form-row-2">
+                            <div class="fg"><label>Promotion Name</label><input type="text" id="promoName" class="admin-input" placeholder="e.g. Summer Sale BOGO"></div>
+                            <div class="fg"><label>Discount Type</label>
+                                <select id="promoType" class="admin-input">
+                                    <option value="percentage">Percentage Off</option>
+                                    <option value="fixed">Fixed Amount Off</option>
+                                    <option value="bogo">Buy One Get One</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="fg"><label>Discount Value</label><input type="number" id="promoValue" class="admin-input" placeholder="e.g. 20" step="0.01"></div>
+                            <div class="fg"><label>Minimum Total ($)</label><input type="number" id="promoMin" class="admin-input" placeholder="0" step="0.01"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="fg"><label>Expires At</label><input type="date" id="promoExpiry" class="admin-input"></div>
+                            <div class="fg" style="display:flex;align-items:flex-end">
+                                <label class="checkbox-row"><input type="checkbox" id="promoFreeShip"> <span>Include Free Shipping</span></label>
+                            </div>
+                        </div>
+                        <div class="fg">
+                            <label>Rule Description</label>
+                            <textarea id="promoRules" class="admin-input" rows="2" placeholder="e.g. Buy 2 from Category A, Get 1 from Category B for 50% off"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button class="admin-btn primary" id="savePromoBtn"><i class="fas fa-save"></i> Save Promotion</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== OMNICHANNEL POS PAGE ==================== -->
+            <div class="page" id="pagePOS" style="display:none">
+                <div class="pos-layout" style="display:flex; gap:20px; align-items:flex-start;">
+                    <!-- Scanner and Products -->
+                    <div style="flex:2;">
+                        <div class="card" style="margin-bottom:20px;">
+                            <div class="card-head">
+                                <h3><i class="fas fa-barcode" style="color:var(--primary)"></i> Scan Barcode / Search</h3>
+                            </div>
+                            <div style="padding:20px; text-align:center;">
+                                <div style="position:relative; max-width:500px; margin:0 auto;">
+                                    <i class="fas fa-barcode" style="position:absolute; left:15px; top:50%; transform:translateY(-50%); font-size:1.5rem; color:var(--text-muted)"></i>
+                                    <input type="text" id="posScannerInput" placeholder="Scan SKU or Search Product Name..." style="width:100%; padding:20px 20px 20px 55px; font-size:1.2rem; border:2px solid var(--primary); border-radius:10px; background:var(--bg-body); color:var(--text-primary);" autocomplete="off" autofocus>
+                                </div>
+                                <p style="color:var(--text-secondary); margin-top:10px; font-size:0.85rem;">Ready to scan via physical USB Barcode Scanner.</p>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-head">
+                                <h3><i class="fas fa-th-large"></i> Quick Add Catalog</h3>
+                            </div>
+                            <div id="posQuickCatalog" style="padding:20px; display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:15px;">
+                                <!-- Will be populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Receipt / Checkout -->
+                    <div class="card" style="flex:1; position:sticky; top:80px; min-width:300px;">
+                        <div class="card-head" style="background:var(--bg-body); border-bottom-style:dashed;">
+                            <h3><i class="fas fa-receipt" style="color:var(--text-primary)"></i> Current Order</h3>
+                            <button class="btn btn-sm btn-outline" id="posClearBtn" style="color:var(--red); border-color:var(--red);"><i class="fas fa-trash"></i></button>
+                        </div>
+                        <div id="posCartItems" style="padding:10px; min-height:200px; max-height:400px; overflow-y:auto;">
+                            <div class="empty-state" style="padding:2rem 0; font-size:0.8rem;"><i class="fas fa-shopping-basket"></i><p>Scan items to begin sale</p></div>
+                        </div>
+                        <div style="padding:20px; border-top:2px dashed var(--border); background:var(--bg-body);">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; color:var(--text-secondary);"><span>Subtotal:</span><span id="posSubtotal">$0.00</span></div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:10px; color:var(--text-secondary);"><span>Tax (8%):</span><span id="posTax">$0.00</span></div>
+                            <div style="display:flex; justify-content:space-between; margin-bottom:20px; font-weight:800; font-size:1.5rem; color:var(--primary);"><span>Total:</span><span id="posTotal">$0.00</span></div>
+                            <button id="posCheckoutBtn" class="btn btn-primary btn-block" style="padding:15px; font-size:1.1rem; display:flex; justify-content:center; align-items:center; gap:10px;"><i class="fas fa-credit-card"></i> Pay & Print Receipt</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== VIP CRM PAGE ==================== -->
+            <div class="page" id="pageCRM" style="display:none">
+                <div class="stats-grid" style="margin-bottom:20px;">
+                    <div class="stat-card" style="background:linear-gradient(135deg,var(--purple-dark),var(--purple)); border:none;">
+                        <div class="stat-icon" style="background:rgba(255,255,255,0.2);color:#fff"><i class="fas fa-crown"></i></div>
+                        <div class="stat-info"><h4 style="color:#fff">24</h4><span style="color:#e9d5ff">VIP "Whales"</span></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-users" style="color:var(--purple)"></i> Advanced Customer Segmentation CRM</h3>
+                        <button class="admin-btn outline sm"><i class="fas fa-envelope"></i> Mass Email Segment</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead><tr><th>Customer Name</th><th>Status/Segment</th><th>Lifetime LTV</th><th>Orders</th><th>Avg Order Val</th><th>Actions</th></tr></thead>
+                            <tbody id="crmTableBody">
+                                <!-- Dummy Data for real-time visual -->
+                                <tr>
+                                    <td><strong>Sarah Jenkins</strong><br><small style="color:var(--text-muted)">sarahj@example.com</small></td>
+                                    <td><span class="badge" style="background:var(--purple);color:#fff">Whale (Top 1%)</span></td>
+                                    <td style="color:var(--green);font-weight:bold;">$4,250.00</td>
+                                    <td>12</td>
+                                    <td>$354.16</td>
+                                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-gift"></i> Send Custom Coupon</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Michael Chang</strong><br><small style="color:var(--text-muted)">mchang@example.com</small></td>
+                                    <td><span class="badge" style="background:var(--primary);color:#fff">Frequent Buyer</span></td>
+                                    <td style="color:var(--green);font-weight:bold;">$1,840.00</td>
+                                    <td>5</td>
+                                    <td>$368.00</td>
+                                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-gift"></i> Send Custom Coupon</button></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Anna Roberts</strong><br><small style="color:var(--text-muted)">anna.r@example.com</small></td>
+                                    <td><span class="badge" style="background:var(--red);color:#fff">Churning Risk</span></td>
+                                    <td style="color:var(--green);font-weight:bold;">$450.00</td>
+                                    <td>1</td>
+                                    <td>$450.00</td>
+                                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-gift"></i> Send Retention Email</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== A/B TESTING PAGE ==================== -->
+            <div class="page" id="pageAbtests" style="display:none">
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-flask" style="color:var(--purple)"></i> A/B Split Testing</h3>
+                        <button class="admin-btn primary sm" id="addABTestBtn"><i class="fas fa-plus"></i> New Test</button>
+                    </div>
+                    <div class="ab-tests-list" id="abTestsList">
+                        <div class="empty-state"><i class="fas fa-flask"></i><p>No active A/B tests. Create one to optimize your product pages.</p></div>
+                    </div>
+                </div>
+                <div class="card" id="abTestFormCard" style="display:none">
+                    <div class="card-head">
+                        <h3><i class="fas fa-plus-circle" style="color:var(--purple)"></i> Create A/B Test</h3>
+                        <button class="admin-btn outline sm" onclick="document.getElementById('abTestFormCard').style.display='none'"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="promo-form-body">
+                        <div class="form-row-2">
+                            <div class="fg"><label>Product ID</label><input type="number" id="abProductId" class="admin-input" placeholder="Product ID to test"></div>
+                            <div class="fg"><label>Test Name</label><input type="text" id="abTestName" class="admin-input" placeholder="e.g. Button Color Test"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="fg"><label>Variant A (Control)</label><input type="text" id="abVariantA" class="admin-input" placeholder="e.g. Blue CTA Button"></div>
+                            <div class="fg"><label>Variant B (Test)</label><input type="text" id="abVariantB" class="admin-input" placeholder="e.g. Red CTA Button"></div>
+                        </div>
+                        <div class="form-actions"><button class="admin-btn primary" id="saveABTestBtn"><i class="fas fa-save"></i> Create Test</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== FORECASTING PAGE ==================== -->
+            <div class="page" id="pageForecasting" style="display:none">
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-brain" style="color:var(--cyan)"></i> Smart Inventory Forecasting</h3>
+                        <div class="card-actions">
+                            <button class="admin-btn outline sm" id="dynamicPricingBtn"><i class="fas fa-chart-line"></i> Dynamic Pricing</button>
+                        </div>
+                    </div>
+                    <div class="forecast-grid" id="forecastGrid"></div>
+                </div>
+                <!-- Dynamic Pricing Panel -->
+                <div class="card" id="dynamicPricingCard" style="display:none">
+                    <div class="card-head">
+                        <h3><i class="fas fa-magic" style="color:var(--primary)"></i> Dynamic Pricing Engine</h3>
+                        <button class="admin-btn outline sm" onclick="document.getElementById('dynamicPricingCard').style.display='none'"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="pricing-strategies">
+                        <div class="pricing-strategy" data-strategy="clearance">
+                            <div class="ps-icon" style="background:var(--blue-light);color:var(--blue)"><i class="fas fa-tags"></i></div>
+                            <h4>Clearance</h4>
+                            <p>Auto-discount high-stock items. 20% off for 100+ stock, 10% off for 50+ stock.</p>
+                            <button class="admin-btn primary sm" onclick="applyDynamicPricing('clearance')"><i class="fas fa-play"></i> Apply</button>
+                        </div>
+                        <div class="pricing-strategy" data-strategy="demand">
+                            <div class="ps-icon" style="background:var(--red-light);color:var(--red)"><i class="fas fa-fire"></i></div>
+                            <h4>Demand-Based</h4>
+                            <p>Increase prices for low-stock items. +15% for under 10 stock, +5% for under 20.</p>
+                            <button class="admin-btn primary sm" onclick="applyDynamicPricing('demand')"><i class="fas fa-play"></i> Apply</button>
+                        </div>
+                        <div class="pricing-strategy" data-strategy="competitive">
+                            <div class="ps-icon" style="background:var(--green-light);color:var(--green)"><i class="fas fa-balance-scale"></i></div>
+                            <h4>Competitive</h4>
+                            <p>Auto-adjust prices with ±5% variance to stay competitive with market trends.</p>
+                            <button class="admin-btn primary sm" onclick="applyDynamicPricing('competitive')"><i class="fas fa-play"></i> Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== AUDIT LOGS PAGE ==================== -->
+            <div class="page" id="pageAudit" style="display:none">
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-history" style="color:var(--blue)"></i> Comprehensive Audit Log</h3>
+                        <div class="card-actions">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="auditSearch" placeholder="Search audit logs..." class="admin-input sm">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="admin-table" id="auditTable">
+                            <thead>
+                                <tr><th>Timestamp</th><th>User</th><th>Role</th><th>Action</th><th>Details</th><th>IP</th></tr>
+                            </thead>
+                            <tbody id="auditBody"></tbody>
+                        </table>
+                    </div>
+                    <div class="table-footer"><span class="table-info" id="auditInfo">Loading audit logs...</span></div>
+                </div>
+            </div>
+
+            <!-- ==================== SECURITY PAGE ==================== -->
+            <div class="page" id="pageSecurity" style="display:none">
+                <div class="settings-grid">
+                    <!-- 2FA Setup -->
+                    <div class="card">
+                        <div class="card-head"><h3><i class="fas fa-fingerprint" style="color:var(--primary)"></i> Two-Factor Authentication (2FA)</h3></div>
+                        <div class="settings-body">
+                            <div class="setting-item featured">
+                                <div class="setting-icon warn"><i class="fas fa-shield-alt"></i></div>
+                                <div class="setting-info">
+                                    <h4>TOTP Authentication</h4>
+                                    <p>Scan QR code with Google Authenticator, Authy, or any TOTP app to enable 2FA on your account.</p>
+                                    <span class="setting-tag" id="mfaStatusTag">Not Enabled</span>
+                                </div>
+                                <button class="admin-btn primary sm" id="setup2FABtn"><i class="fas fa-qrcode"></i> Setup 2FA</button>
+                            </div>
+                            <div id="mfaSetupArea" style="display:none;padding:24px;text-align:center">
+                                <p style="margin-bottom:16px;color:var(--text-secondary)">Scan this QR code with your authenticator app:</p>
+                                <img id="mfaQRImage" style="max-width:200px;border-radius:12px;margin-bottom:16px">
+                                <p style="font-size:.75rem;color:var(--text-muted);margin-bottom:16px">Manual key: <code id="mfaSecretKey" style="color:var(--primary)"></code></p>
+                                <div class="fg" style="max-width:300px;margin:0 auto">
+                                    <input type="text" id="mfaVerifyCode" class="admin-input" placeholder="Enter 6-digit code to verify" maxlength="6">
+                                    <button class="admin-btn primary full" id="verify2FABtn" style="margin-top:10px"><i class="fas fa-check"></i> Verify & Enable</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- RBAC User Management -->
+                    <div class="card" id="rbacCard">
+                        <div class="card-head">
+                            <h3><i class="fas fa-users-cog" style="color:var(--green)"></i> Role-Based Access Control (RBAC)</h3>
+                            <button class="admin-btn primary sm" id="addUserBtn"><i class="fas fa-user-plus"></i> Add User</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="admin-table">
+                                <thead><tr><th>User</th><th>Username</th><th>Role</th><th>2FA</th><th>Created</th><th>Actions</th></tr></thead>
+                                <tbody id="usersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <!-- Add User Form -->
+                    <div class="card" id="addUserForm" style="display:none">
+                        <div class="card-head">
+                            <h3><i class="fas fa-user-plus" style="color:var(--primary)"></i> Create New User</h3>
+                            <button class="admin-btn outline sm" onclick="document.getElementById('addUserForm').style.display='none'"><i class="fas fa-times"></i></button>
+                        </div>
+                        <div class="promo-form-body">
+                            <div class="form-row-2">
+                                <div class="fg"><label>Display Name</label><input type="text" id="newUserName" class="admin-input" placeholder="John Doe"></div>
+                                <div class="fg"><label>Username</label><input type="text" id="newUserUsername" class="admin-input" placeholder="johndoe"></div>
+                            </div>
+                            <div class="form-row-2">
+                                <div class="fg"><label>Password</label><input type="password" id="newUserPassword" class="admin-input" placeholder="Strong password"></div>
+                                <div class="fg"><label>Role</label>
+                                    <select id="newUserRole" class="admin-input">
+                                        <option value="super_admin">Super Admin (Full Access)</option>
+                                        <option value="manager">Manager (Products + Analytics)</option>
+                                        <option value="support_agent">Support Agent (Read Only)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-actions"><button class="admin-btn primary" id="saveUserBtn"><i class="fas fa-save"></i> Create User</button></div>
+                        </div>
+                    </div>
+                    <!-- Backups -->
+                    <div class="card">
+                        <div class="card-head">
+                            <h3><i class="fas fa-database" style="color:var(--blue)"></i> Automated Backups & Recovery</h3>
+                            <button class="admin-btn primary sm" onclick="createBackup()"><i class="fas fa-download"></i> Backup Now</button>
+                        </div>
+                        <div class="backup-list" id="backupList">
+                            <div class="empty-state"><i class="fas fa-database"></i><p>No backups found. Create your first backup.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== WEBHOOKS PAGE ==================== -->
+            <div class="page" id="pageWebhooks" style="display:none">
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-plug" style="color:var(--cyan)"></i> Webhooks & Integrations</h3>
+                        <button class="admin-btn primary sm" id="addWebhookBtn"><i class="fas fa-plus"></i> Add Webhook</button>
+                    </div>
+                    <div class="webhook-list" id="webhookList">
+                        <div class="empty-state"><i class="fas fa-plug"></i><p>No webhooks configured. Add one to integrate with external services.</p></div>
+                    </div>
+                </div>
+                <div class="card" id="webhookFormCard" style="display:none">
+                    <div class="card-head">
+                        <h3><i class="fas fa-plus-circle" style="color:var(--cyan)"></i> Register Webhook</h3>
+                        <button class="admin-btn outline sm" onclick="document.getElementById('webhookFormCard').style.display='none'"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="promo-form-body">
+                        <div class="fg"><label>Webhook URL</label><input type="url" id="webhookUrl" class="admin-input" placeholder="https://example.com/webhook"></div>
+                        <div class="fg">
+                            <label>Events</label>
+                            <div class="webhook-events-grid">
+                                <label class="checkbox-row"><input type="checkbox" value="product.added" checked> <span>Product Added</span></label>
+                                <label class="checkbox-row"><input type="checkbox" value="product.updated"> <span>Product Updated</span></label>
+                                <label class="checkbox-row"><input type="checkbox" value="product.deleted"> <span>Product Deleted</span></label>
+                            </div>
+                        </div>
+                        <div class="form-actions"><button class="admin-btn primary" id="saveWebhookBtn"><i class="fas fa-save"></i> Register Webhook</button></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== BANNERS PAGE ==================== -->
+            <div class="page" id="pageBanners" style="display:none">
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-image" style="color:var(--primary)"></i> Storefront Hero Banners</h3>
+                        <button class="admin-btn primary sm" id="addBannerBtn"><i class="fas fa-plus"></i> Add New Banner</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead><tr><th>Preview</th><th>Tagline & Headline</th><th>Link</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+                            <tbody id="bannersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card" id="bannerFormCard" style="display:none">
+                    <div class="card-head">
+                        <h3><i class="fas fa-plus-circle" style="color:var(--primary)"></i> Add Content Banner</h3>
+                        <button class="admin-btn outline sm" onclick="document.getElementById('bannerFormCard').style.display='none'"><i class="fas fa-times"></i></button>
+                    </div>
+                    <form id="bannerForm" class="promo-form-body">
+                        <div class="form-row-2">
+                            <div class="fg"><label>Tagline</label><input type="text" id="banTag" class="admin-input" placeholder="e.g. Spring Sale 2026" required></div>
+                            <div class="fg"><label>Headline (HTML allowed)</label><input type="text" id="banTitle" class="admin-input" placeholder='Up to <span class="highlight">50% OFF</span>' required></div>
+                        </div>
+                        <div class="fg"><label>Description</label><input type="text" id="banDesc" class="admin-input" placeholder="Short description text"></div>
+                        <div class="form-row-2">
+                            <div class="fg"><label>Button 1 Text</label><input type="text" id="banBtn1Text" class="admin-input" placeholder='Shop Now <i class="fas fa-arrow-right"></i>'></div>
+                            <div class="fg"><label>Button 1 Link</label><input type="text" id="banBtn1Link" class="admin-input" placeholder="#products"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="fg"><label>Button 2 Text</label><input type="text" id="banBtn2Text" class="admin-input" placeholder="View Deals"></div>
+                            <div class="fg"><label>Button 2 Link</label><input type="text" id="banBtn2Link" class="admin-input" placeholder="#deals"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="fg"><label>Emoji Art</label><input type="text" id="banEmoji" class="admin-input" placeholder="🛍️"></div>
+                            <div class="fg">
+                                <label>Background Color/Gradient (MultiShade)</label>
+                                <div style="display:flex; gap:10px;">
+                                    <select id="banBgType" class="admin-input" style="width:140px; padding:0 10px;">
+                                        <option value="linear-gradient">Linear Gradient</option>
+                                        <option value="radial-gradient">Radial Gradient</option>
+                                        <option value="solid">Solid Color</option>
+                                    </select>
+                                    <input type="color" id="banColor1" class="admin-input" style="padding:0; height:42px; width:50px; cursor:pointer;" value="#e0f2fe">
+                                    <input type="color" id="banColor2" class="admin-input" style="padding:0; height:42px; width:50px; cursor:pointer;" value="#bae6fd">
+                                    <input type="hidden" id="banBg" value="linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="fg" style="display:-webkit-box; align-items:center; gap:10px;">
+                            <input type="checkbox" id="banActive" checked> <label>Active (Show on storefront immediately)</label>
+                        </div>
+                        <div class="form-actions"><button type="submit" class="admin-btn primary"><i class="fas fa-save"></i> Save Banner</button></div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ==================== LAYOUT BUILDER ==================== -->
+            <div class="page" id="pageLayout" style="display:none">
+                <div class="card">
+                    <div class="card-head">
+                        <h3><i class="fas fa-layer-group" style="color:var(--cyan)"></i> Live Storefront Layout Arranger</h3>
+                        <button class="admin-btn primary sm" id="saveLayoutBtn"><i class="fas fa-save"></i> Save Layout Live</button>
+                    </div>
+                    <div style="padding:1.5rem">
+                        <p style="color:var(--text-muted);margin-bottom:1rem">Drag and drop the interface sections using the arrow buttons to automatically rearrange the physical storefront for all users in real time.</p>
+                        <div id="layoutContainer" style="display:flex;flex-direction:column;gap:10px">
+                            <!-- JS Will Populuate this -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== GIFT CARDS PAGE ==================== -->
+            <div class="page" id="pageGiftCards" style="display:none">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+                    <h2 class="page-title">Digital Gift Cards System</h2>
+                    <button class="admin-btn primary" id="addGiftCardBtn"><i class="fas fa-plus"></i> Generate Gift Card</button>
+                </div>
+                
+                <!-- Create Gift Card Form (Initially Hidden) -->
+                <div class="card" id="giftCardFormCard" style="display:none;margin-bottom:1.5rem">
+                    <div class="card-head">
+                        <h3><i class="fas fa-gift" style="color:var(--red)"></i> Create Virtual Gift Card</h3>
+                        <button class="admin-btn sm outline" onclick="document.getElementById('giftCardFormCard').style.display='none'"><i class="fas fa-times"></i> Cancel</button>
+                    </div>
+                    <form id="giftCardForm" class="promo-form-body">
+                        <input type="hidden" id="gcEditId" value="">
+                        <div class="form-row-2">
+                            <div class="fg"><label>Card Name & Title</label><input type="text" id="gcName" class="admin-input" placeholder="e.g. Platinum VIP Pass" required></div>
+                            <div class="fg"><label>Provider / Website Domain</label><input type="text" id="gcProviderUrl" class="admin-input" placeholder="shopease.com" required></div>
+                        </div>
+                        <div class="form-row-3">
+                            <div class="fg"><label>Selling Price ($)</label><input type="number" id="gcPrice" class="admin-input" placeholder="100.00" required></div>
+                            <div class="fg"><label>Loaded Value ($)</label><input type="number" id="gcValue" class="admin-input" placeholder="110.00 (Optional bonus)"></div>
+                            <div class="fg"><label>Expiry Date</label><input type="date" id="gcExpiry" class="admin-input" required></div>
+                        </div>
+                        <div class="form-row-3">
+                            <div class="fg"><label>Background Color 1</label><input type="color" id="gcBg1" class="admin-input" style="padding:0;height:42px;width:100%" value="#0f172a"></div>
+                            <div class="fg"><label>Background Color 2</label><input type="color" id="gcBg2" class="admin-input" style="padding:0;height:42px;width:100%" value="#334155"></div>
+                            <div class="fg"><label>Text Color</label><input type="color" id="gcTextColor" class="admin-input" style="padding:0;height:42px;width:100%" value="#ffffff"></div>
+                        </div>
+                        <div class="form-row-2">
+                            <div class="fg"><label>Provider Name</label><input type="text" id="gcProviderName" class="admin-input" placeholder="ShopEase Inc."></div>
+                            <div class="fg"><label>Corner Badge (Optional)</label><input type="text" id="gcBadge" class="admin-input" placeholder="e.g. Gaming or Luxury"></div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="admin-btn primary" id="gcSubmitBtn"><i class="fas fa-magic"></i> Generate Digital Card</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Gift Cards List Table -->
+                <div class="card">
+                    <div class="card-head">
+                        <h3>Active Gift Cards Inventory</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead><tr><th>Visual Design</th><th>Card Title & Provider</th><th>Price / Value</th><th>Expiry</th><th>Actions</th></tr></thead>
+                            <tbody id="giftCardsTableBody">
+                                <!-- JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== SETTINGS PAGE ==================== -->
+            <div class="page" id="pageSettings" style="display:none">
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card-head"><h3><i class="fas fa-robot" style="color:var(--purple)"></i> AI & Integrations</h3></div>
+                        <div class="settings-body">
+                            <div class="setting-item">
+                                <div class="setting-icon active" style="background:var(--purple-light);color:var(--purple)"><i class="fas fa-brain"></i></div>
+                                <div class="setting-info" style="flex:1">
+                                    <h4>Google Gemini API (Pro)</h4>
+                                    <p>Unlock advanced AI descriptions and intelligent chatbot actions.</p>
+                                    <div style="display:flex;gap:10px;margin-top:10px">
+                                        <input type="password" id="geminiApiKey" class="admin-input" placeholder="Enter Gemini API Key (AIzaSy...)">
+                                        <button class="admin-btn primary sm" id="saveGeminiBtn"><i class="fas fa-save"></i> Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h3><i class="fas fa-tools" style="color:var(--primary)"></i> Store Configuration</h3></div>
+                        <div class="settings-body">
+                            <div class="setting-item featured">
+                                <div class="setting-icon warn"><i class="fas fa-tools"></i></div>
+                                <div class="setting-info">
+                                    <h4>Maintenance Mode</h4>
+                                    <p>When enabled, the store shows "Under Maintenance" page to visitors. Admin remains accessible.</p>
+                                    <span class="setting-tag">Affects all visitors</span>
+                                </div>
+                                <label class="switch"><input type="checkbox" id="maintenanceToggle"><span class="slider"></span></label>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-icon active"><i class="fas fa-broadcast-tower"></i></div>
+                                <div class="setting-info">
+                                    <h4>Live Updates (SSE)</h4>
+                                    <p>Real-time server-sent events for instant product sync.</p>
+                                    <span class="setting-tag green">Always Active</span>
+                                </div>
+                                <span class="status-badge active"><i class="fas fa-check-circle"></i> Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h3><i class="fas fa-shield-alt" style="color:var(--green)"></i> Security Status</h3></div>
+                        <div class="settings-body">
+                            <div class="setting-item">
+                                <div class="setting-icon active"><i class="fas fa-lock"></i></div>
+                                <div class="setting-info"><h4>AES-256 Data Encryption</h4><p>All product data encrypted. DevTools shows only encrypted strings.</p><span class="setting-tag green">End-to-End</span></div>
+                                <span class="status-badge active"><i class="fas fa-check-circle"></i> Active</span>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-icon active"><i class="fas fa-hard-hat"></i></div>
+                                <div class="setting-info"><h4>Helmet.js Security Headers</h4><p>XSS, Content-Type, frame options, and CSP headers enabled.</p><span class="setting-tag green">Full Protection</span></div>
+                                <span class="status-badge active"><i class="fas fa-check-circle"></i> Active</span>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-icon active"><i class="fas fa-tachometer-alt"></i></div>
+                                <div class="setting-info"><h4>Rate Limiting</h4><p>API abuse prevention. 50 login / 2000 API requests per 15min.</p><span class="setting-tag green">Active</span></div>
+                                <span class="status-badge active"><i class="fas fa-check-circle"></i> Active</span>
+                            </div>
+                            <div class="setting-item">
+                                <div class="setting-icon active"><i class="fas fa-users-cog"></i></div>
+                                <div class="setting-info"><h4>RBAC Enforcement</h4><p>3-tier role hierarchy: Super Admin, Manager, Support Agent.</p><span class="setting-tag green">Enforced</span></div>
+                                <span class="status-badge active"><i class="fas fa-check-circle"></i> Active</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-head"><h3><i class="fas fa-server" style="color:var(--blue)"></i> Server Information</h3></div>
+                        <div class="server-info-grid">
+                            <div class="server-info-item"><span class="server-info-label">Runtime</span><span class="server-info-value">Node.js + Express</span></div>
+                            <div class="server-info-item"><span class="server-info-label">Port</span><span class="server-info-value">3000</span></div>
+                            <div class="server-info-item"><span class="server-info-label">Version</span><span class="server-info-value">Enterprise v3</span></div>
+                            <div class="server-info-item"><span class="server-info-label">Encryption</span><span class="server-info-value">CryptoJS AES-256</span></div>
+                            <div class="server-info-item"><span class="server-info-label">Auth</span><span class="server-info-value">Multi-User + 2FA</span></div>
+                            <div class="server-info-item"><span class="server-info-label">Live Updates</span><span class="server-info-value">SSE Enabled</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delete Confirmation Modal -->
+            <div class="modal-overlay" id="deleteModal">
+                <div class="modal-box-sm">
+                    <div class="modal-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                    <h3>Delete Product?</h3>
+                    <p>This action cannot be undone. The product and its image will be permanently removed.</p>
+                    <div class="modal-btns">
+                        <button class="admin-btn outline" onclick="closeDeleteModal()">Cancel</button>
+                        <button class="admin-btn danger" id="confirmDelete"><i class="fas fa-trash"></i> Delete Permanently</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Barcode/QR Modal -->
+            <div class="modal-overlay" id="barcodeModal">
+                <div class="modal-box-sm" style="max-width:500px">
+                    <div class="modal-icon" style="color:var(--primary)"><i class="fas fa-barcode"></i></div>
+                    <h3>Product Codes</h3>
+                    <div class="barcode-display" id="barcodeDisplay"></div>
+                    <div class="modal-btns">
+                        <button class="admin-btn outline" onclick="closeBarcodeModal()">Close</button>
+                        <button class="admin-btn primary" id="printBarcode"><i class="fas fa-print"></i> Print</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toast -->
+            <div class="admin-toast-wrap" id="adminToast"></div>
+        </main>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,342 @@
+[
+  {
+    "id": 2,
+    "name": "Women's Leather Handbag",
+    "cat": "fashion",
+    "price": 129999.99,
+    "old": null,
+    "rating": 4.7,
+    "revs": 876,
+    "emoji": "👜",
+    "image": "https://discountstore.pk/cdn/shop/files/JAHH-Women-Genuine-Leather-Designer-Tote-Bags-Purses-and-Handbags-for-Women-Fashion-Ladies-Top-Handle-Shoulder-Satchel-Bag-Four-Seasons_39e1f218-0193-4e0c-bded-d6ddbaa92831.cffb71f22b.webp?v=1738655165",
+    "badge": "new",
+    "colors": [
+      "#222",
+      "#2f6af4",
+      "#f5e2ad"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ],
+    "desc": "Elevate your style with the Women's Leather Handbag — a statement piece crafted from premium materials with meticulous attention to detail. This versatile wardrobe essential combines contemporary design with timeless elegance, perfect for any occasion from casual outings to sophisticated events.\r\n\r\nKey Features:\r\n• Premium fabric with breathable comfort\r\n• Modern silhouette with classic appeal\r\n• Available in multiple sizes and colors\r\n• Easy care & machine washable\r\n• Sustainably sourced materials",
+    "sku": "SE-HB-002",
+    "stock": 1000,
+    "image2": "https://discountstore.pk/cdn/shop/files/JAHH-Women-Genuine-Leather-Designer-Tote-Bags-Purses-and-Handbags-for-Women-Fashion-Ladies-Top-Handle-Shoulder-Satchel-Bag-Four-Seasons_bf4c9e66-a815-408c-9600-2f300fc75461.6e2b723459.webp?v=1738655165",
+    "image3": "https://discountstore.pk/cdn/shop/files/JAHH-Women-Genuine-Leather-Designer-Tote-Bags-Purses-and-Handbags-for-Women-Fashion-Ladies-Top-Handle-Shoulder-Satchel-Bag-Four-Seasons_5b301562-6696-4a99-ae60-c549df7ae174.7dd99e46c7.webp?v=1738655165",
+    "video": ""
+  },
+  {
+    "id": 3,
+    "name": "Smart Watch Series 5",
+    "cat": "electronics",
+    "price": 179.99,
+    "old": 199.99,
+    "rating": 4.8,
+    "revs": 5120,
+    "emoji": "⌚",
+    "image": "",
+    "badge": "sale",
+    "colors": [
+      "#222",
+      "#C0C0C0",
+      "#DAA520"
+    ],
+    "sizes": [
+      "40mm",
+      "44mm"
+    ],
+    "desc": "GPS enabled smartwatch with heart rate monitor, blood oxygen sensor, always-on display, and 7-day battery life. Water resistant 50m.",
+    "sku": "SE-SW-003",
+    "stock": 62
+  },
+  {
+    "id": 4,
+    "name": "Polarized Aviator Sunglasses",
+    "cat": "accessories",
+    "price": 44.99,
+    "old": 49.99,
+    "rating": 4.4,
+    "revs": 1230,
+    "emoji": "🕶️",
+    "image": "",
+    "badge": "sale",
+    "colors": [
+      "#222",
+      "#8B4513",
+      "#C0C0C0"
+    ],
+    "sizes": [],
+    "desc": "Classic aviator sunglasses with polarized UV400 lenses. Lightweight metal frame with spring hinges for a comfortable fit.",
+    "sku": "SE-SG-004",
+    "stock": 89
+  },
+  {
+    "id": 5,
+    "name": "Men's Running Sneakers",
+    "cat": "fashion",
+    "price": 71.99,
+    "old": 89.99,
+    "rating": 4.6,
+    "revs": 3450,
+    "emoji": "👟",
+    "image": "",
+    "badge": "hot",
+    "colors": [
+      "#fff",
+      "#222",
+      "#e74c3c"
+    ],
+    "sizes": [
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12"
+    ],
+    "desc": "Ultra-lightweight running shoes with responsive foam cushioning, breathable mesh upper, and durable rubber outsole. Perfect for daily runs.",
+    "sku": "SE-RS-005",
+    "stock": 156
+  },
+  {
+    "id": 6,
+    "name": "Portable Bluetooth Speaker",
+    "cat": "electronics",
+    "price": 31.99,
+    "old": 39.99,
+    "rating": 4.3,
+    "revs": 2890,
+    "emoji": "🔊",
+    "image": "",
+    "badge": "sale",
+    "colors": [
+      "#222",
+      "#2563eb",
+      "#e74c3c"
+    ],
+    "sizes": [],
+    "desc": "Waterproof portable speaker with 360° sound, 12-hour battery, built-in mic, and RGB lighting effects. IPX7 rated.",
+    "sku": "SE-BS-006",
+    "stock": 320
+  },
+  {
+    "id": 7,
+    "name": "Cashmere Winter Scarf",
+    "cat": "fashion",
+    "price": 59.99,
+    "old": null,
+    "rating": 4.8,
+    "revs": 670,
+    "emoji": "🧣",
+    "image": "",
+    "badge": "new",
+    "colors": [
+      "#2F4F4F",
+      "#8B0000",
+      "#F5F5DC"
+    ],
+    "sizes": [],
+    "desc": "100% pure cashmere scarf, incredibly soft and warm. Hand-finished edges with elegant packaging. Makes a perfect gift.",
+    "sku": "SE-CS-007",
+    "stock": 43
+  },
+  {
+    "id": 8,
+    "name": "Slim RFID Blocking Wallet",
+    "cat": "accessories",
+    "price": 23.99,
+    "old": 29.99,
+    "rating": 4.5,
+    "revs": 4560,
+    "emoji": "💳",
+    "image": "",
+    "badge": "sale",
+    "colors": [
+      "#222",
+      "#8B4513",
+      "#2F4F4F"
+    ],
+    "sizes": [],
+    "desc": "Minimalist slim wallet with RFID blocking technology. Holds 8 cards plus cash. Made from premium full-grain leather.",
+    "sku": "SE-WL-008",
+    "stock": 210
+  },
+  {
+    "id": 9,
+    "name": "True Wireless Earbuds Pro",
+    "cat": "electronics",
+    "price": 47.99,
+    "old": 59.99,
+    "rating": 4.6,
+    "revs": 6780,
+    "emoji": "🎵",
+    "image": "",
+    "badge": "hot",
+    "colors": [
+      "#222",
+      "#fff"
+    ],
+    "sizes": [],
+    "desc": "True wireless earbuds with hybrid ANC, transparency mode, 8-hour battery, IPX5, and premium sound. Wireless charging case included.",
+    "sku": "SE-EB-009",
+    "stock": 178
+  },
+  {
+    "id": 10,
+    "name": "Canvas Laptop Backpack",
+    "cat": "accessories",
+    "price": 40.49,
+    "old": 44.99,
+    "rating": 4.4,
+    "revs": 2340,
+    "emoji": "🎒",
+    "image": "",
+    "badge": "sale",
+    "colors": [
+      "#2F4F4F",
+      "#222",
+      "#8B4513"
+    ],
+    "sizes": [],
+    "desc": "Water-resistant canvas backpack with padded laptop compartment (fits 15.6\"), USB charging port, and anti-theft back pocket.",
+    "sku": "SE-BP-010",
+    "stock": 95
+  },
+  {
+    "id": 11,
+    "name": "Aromatherapy Diffuser Set",
+    "cat": "home",
+    "price": 31.49,
+    "old": 34.99,
+    "rating": 4.3,
+    "revs": 890,
+    "emoji": "🕯️",
+    "image": "",
+    "badge": "new",
+    "colors": [
+      "#fff",
+      "#D2B48C"
+    ],
+    "sizes": [],
+    "desc": "Ceramic ultrasonic diffuser with 3 essential oil bottles. 7 LED color options, auto shut-off, whisper-quiet operation.",
+    "sku": "SE-AD-011",
+    "stock": 67
+  },
+  {
+    "id": 12,
+    "name": "Stainless Steel Water Bottle",
+    "cat": "home",
+    "price": 19.99,
+    "old": 24.99,
+    "rating": 4.7,
+    "revs": 3200,
+    "emoji": "🧴",
+    "image": "",
+    "badge": "sale",
+    "colors": [
+      "#222",
+      "#fff",
+      "#2563eb"
+    ],
+    "sizes": [
+      "500ml",
+      "750ml",
+      "1L"
+    ],
+    "desc": "Double-wall vacuum insulated bottle. Keeps drinks cold 24h or hot 12h. BPA-free, leak-proof lid, fits standard cup holders.",
+    "sku": "SE-WB-012",
+    "stock": 430
+  },
+  {
+    "id": 13,
+    "name": "Wireless Phone Charger",
+    "cat": "electronics",
+    "price": 15.99,
+    "old": 19.99,
+    "rating": 4.2,
+    "revs": 1890,
+    "emoji": "🔋",
+    "image": "",
+    "badge": "sale",
+    "colors": [
+      "#222",
+      "#fff"
+    ],
+    "sizes": [],
+    "desc": "15W fast wireless charging pad compatible with all Qi devices. LED indicator, over-heat protection, slim anti-slip design.",
+    "sku": "SE-WC-013",
+    "stock": 290
+  },
+  {
+    "id": 14,
+    "name": "Cotton Throw Blanket",
+    "cat": "home",
+    "price": 35.99,
+    "old": 39.99,
+    "rating": 4.6,
+    "revs": 720,
+    "emoji": "🛋️",
+    "image": "",
+    "badge": "new",
+    "colors": [
+      "#F5F5DC",
+      "#D2B48C",
+      "#2F4F4F"
+    ],
+    "sizes": [],
+    "desc": "Premium 100% cotton knit throw blanket. Soft, breathable, and machine washable. Perfect for couch or bed. 50\"x60\".",
+    "sku": "SE-TB-014",
+    "stock": 85
+  },
+  {
+    "id": 15,
+    "name": "Titanium Wedding Ring",
+    "cat": "accessories",
+    "price": 55.99,
+    "old": 69.99,
+    "rating": 4.9,
+    "revs": 1560,
+    "emoji": "💍",
+    "image": "",
+    "badge": "hot",
+    "colors": [
+      "#C0C0C0",
+      "#DAA520",
+      "#222"
+    ],
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11"
+    ],
+    "desc": "Aerospace-grade titanium ring with brushed matte finish. Hypoallergenic, scratch-resistant, incredibly lightweight and comfortable.",
+    "sku": "SE-TR-015",
+    "stock": 134
+  },
+  {
+    "id": 16,
+    "name": "Yoga Mat Premium",
+    "cat": "home",
+    "price": 23.99,
+    "old": 29.99,
+    "rating": 4.5,
+    "revs": 2100,
+    "emoji": "🧘",
+    "image": "",
+    "badge": "sale",
+    "colors": [
+      "#7c3aed",
+      "#2F4F4F",
+      "#e74c3c"
+    ],
+    "sizes": [],
+    "desc": "Extra thick 6mm non-slip yoga mat with alignment lines. Eco-friendly TPE material. Includes carrying strap. 72\"x24\".",
+    "sku": "SE-YM-016",
+    "stock": 175
+  }
+]

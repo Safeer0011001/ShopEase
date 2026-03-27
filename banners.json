@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "tag": "Spring Sale 2026",
+    "title": "Up to <span class=\"highlight\">50% OFF</span><br>on Fashion & Lifestyle",
+    "desc": "Discover the latest trends at unbeatable prices. Limited time offer!",
+    "btn1Text": "Shop Now <i class=\"fas fa-arrow-right\"></i>",
+    "btn1Link": "#products",
+    "btn2Text": "View Deals",
+    "btn2Link": "#deals",
+    "emoji": "🛍️",
+    "bg": "linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%)",
+    "active": true,
+    "createdAt": "2026-03-27T10:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "tag": "New Arrivals",
+    "title": "Latest <span class=\"highlight\">Electronics</span><br>& Gadgets",
+    "desc": "Explore cutting-edge technology from top brands worldwide.",
+    "btn1Text": "Explore <i class=\"fas fa-arrow-right\"></i>",
+    "btn1Link": "#products",
+    "btn2Text": "",
+    "btn2Link": "",
+    "emoji": "📱",
+    "bg": "linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%)",
+    "active": true,
+    "createdAt": "2026-03-27T10:05:00.000Z"
+  },
+  {
+    "id": 3,
+    "tag": "Premium Collection",
+    "title": "Luxury <span class=\"highlight\">Accessories</span><br>for Everyone",
+    "desc": "Elevate your style with our premium accessories collection.",
+    "btn1Text": "Browse Collection <i class=\"fas fa-arrow-right\"></i>",
+    "btn1Link": "#products",
+    "btn2Text": "",
+    "btn2Link": "",
+    "emoji": "💎",
+    "bg": "linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%)",
+    "active": true,
+    "createdAt": "2026-03-27T10:10:00.000Z"
+  },
+  {
+    "id": 4,
+    "tag": "Enterprise B2B",
+    "title": "Wholesale <span class=\"highlight\">Inventory</span><br>Now Available",
+    "desc": "Exclusive volume discounts for official enterprise partners.",
+    "btn1Text": "Partner Portal <i class=\"fas fa-arrow-right\"></i>",
+    "btn1Link": "#vendors",
+    "btn2Text": "Apply Now",
+    "btn2Link": "#",
+    "emoji": "🏢",
+    "bg": "linear-gradient(135deg, #dcfce7 0%, #86efac 100%)",
+    "active": true,
+    "createdAt": "2026-03-27T10:15:00.000Z"
+  },
+  {
+    "id": 5,
+    "tag": "Gaming Gear",
+    "title": "Next-Gen <span class=\"highlight\">Esports</span><br>Equipment",
+    "desc": "Level up your setup with zero-latency peripherals and monitors.",
+    "btn1Text": "Shop Gaming <i class=\"fas fa-gamepad\"></i>",
+    "btn1Link": "#products",
+    "btn2Text": "",
+    "btn2Link": "",
+    "emoji": "🎮",
+    "bg": "radial-gradient(circle, #fecdd3 0%, #fda4af 100%)",
+    "active": true,
+    "createdAt": "2026-03-27T10:20:00.000Z"
+  }
+]
